@@ -12,7 +12,6 @@ class AnimaisController extends ActiveController
 
     public function actionCount()
     {
-        // Instancia o modelo apenas para aceder à query (poderia usar diretamente Animal::find()).
         $animalModel = new $this->modelClass;
         $recs = $animalModel::find()->all();
         return ['count' => count($recs)];

@@ -19,6 +19,7 @@ class ModuleAPI extends \yii\base\Module
     {
         parent::init();
 
-        // o codigo de inicializacao personalizado vai aqui
+        \Yii::$app->user->enableSession = false;
     }
+
 }

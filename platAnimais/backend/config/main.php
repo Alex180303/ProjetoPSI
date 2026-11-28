@@ -57,7 +57,7 @@ return [
                         'GET especie' => 'especie',                     //Lista de especies
                         'GET idade' => 'idade',                         // Lista de idades
                         'GET idade/{nomeanimal}' => 'idadepornome',     // Idade por nome
-                        'GET cor' => 'cor',
+                        'GET cor' => 'cor',                             // Lista de Cores
                         'POST vazio' => 'postanimalvazio',              // Adicionar animais (api/animais)
                         'DELETE {nomeanimal}' => 'delpornome',          // Apagar por nome
                         'PUT {nomeanimal}' => 'putidadepornome',        // Atualizar idade por nome
@@ -114,6 +114,7 @@ return [
                     'class' => 'yii\rest\UrlRule',
                     'controller' => 'api/associacao',
                     'extraPatterns' => [
+
                     ],
                     'tokens' => [
                         '{id}' => '<id:\\d+>'
@@ -129,14 +130,30 @@ return [
                         'GET desparasitacao' => 'desparasitacao',       //Lista da ficha-clinica da desparasitacao
                         'GET esterilizacao' => 'esterilizacao',         //Lista de ficha-clinica da Esterilizacao
                         'GET animal/{animal_id}' => 'por-animal',       //Lista da ficha-clinica dos animais (ex: ficha-clinica/animal/1)
-                        'POST ficha-clinica' => 'postfichaclinica'         //Criar ficha-clinica
+                        'POST fichaclinica' => 'postfichaclinica',     //Criar ficha-clinica
+                        'DELETE deletefichaclinica/fichaclinica/{fichaclinica}' => 'delete      fichaclinica',     //Remover ficha-clinica (ex:ficha-clinica/deletefichaclinica/fichaclinica/1)
+                        'PUT putfichaclinica/fichaclinica/{fichaclinica}' => 'putfichaclinica',              //Atualizar ficha-clinica (ex:ficha-clinica/putfichaclinica/fichaclinica/2)
                     ],
                     'tokens' => [
-                        '{id}' => '<id:\\d+>',
-                         '{animal_id}' => '<animal_id:\\d+>'
+                         '{id}' => '<id:\\d+>',
+                         '{animal_id}' => '<animal_id:\\d+>',
+                         '{fichaclinica}' => '<fichaclinica:\d+>',
                     ],
 
                 ],
+
+                [
+                    'class' => 'yii\rest\UrlRule',
+                    'controller' => 'api/perfil',
+                    'pluralize' => false,
+                    'extraPatterns' => [
+                        'GET user/{user_id}' => 'por-user',
+                    ],
+                    'tokens' => [
+                        '{id}' => '<id:\\d+>',
+                        '{user_id}' => '<user_id:\\d+>',
+                    ],
+                ]
             ],
         ],
     ],

@@ -1,0 +1,73 @@
+<?php
+
+namespace backend\modules\api\controllers;
+
+use yii\data\ActiveDataProvider;
+use yii\filters\auth\HttpBasicAuth;
+use yii\rest\ActiveController;
+use yii\web\ForbiddenHttpException;
+use yii\web\NotFoundHttpException;
+
+class PerfilController extends ActiveController
+{
+    public $modelClass = 'common\models\Perfil';
+    public $user = null;
+
+    public function behaviors()
+    {
+        $behaviors = parent::behaviors();
+        $behaviors['authenticator'] = [
+            'class' => HttpBasicAuth::className(),
+            'auth' => [$this, 'auth'],
+        ];
+        return $behaviors;
+    }
+
+    public function auth($username, $password)
+    {
+        $user = \common\models\User::findByUsername($username);
+        if ($user && $user->validatePassword($password)) {
+            $this->user = $user;   // guardar user autenticado
+            return $user;
+        }
+        throw new ForbiddenHttpException('No authentication'); // 403
+    }
+
+    public function actions()
+    {
+        $actions = parent::actions();
+
+        $actions['index']['prepareDataProvider'] = function () {
+            $query = ($this->modelClass)::find();
+            if (!\Yii::$app->user->can('gerirUtilizadores')) {
+                $query->andWhere(['utilizador_id' => $this->user->id]);
+            }
+            return new ActiveDataProvider(['query' => $query]);
+        };
+
+        return $actions;
+    }
+
+    // Corre em view, update e delete
+    public function checkAccess($action, $model = null, $params = [])
+    {
+        if ($model !== null && $this->user) {
+            if ($model->utilizador_id != $this->user->id
+                && !\Yii::$app->user->can('gerirUtilizadores')) {
+                throw new ForbiddenHttpException('Proibido');
+            }
+        }
+    }
+
+    public function actionPorUser($user_id)
+    {
+        $perfil = ($this->modelClass)::findOne(['utilizador_id' => $user_id]);
+
+        if ($perfil === null) {
+            throw new NotFoundHttpException('Perfil não encontrado.');
+        }
+
+        $this->checkAccess('por-user', $perfil);
+        return $perfil;
+    }
+}
