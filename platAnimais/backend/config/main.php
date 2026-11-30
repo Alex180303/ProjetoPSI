@@ -54,7 +54,7 @@ return [
                         'GET count' => 'count',                         // Contagem total de animais
                         'GET nomes' => 'nomes',                         // Lista de nomes
                         'GET especie/{nomeanimal}' => 'especiepornome', // Lista de espécies por nome
-                        'GET especie' => 'especie',                     //Lista de especies
+                        'GET especie' => 'especie',                     // Lista de especies
                         'GET idade' => 'idade',                         // Lista de idades
                         'GET idade/{nomeanimal}' => 'idadepornome',     // Idade por nome
                         'GET cor' => 'cor',                             // Lista de Cores
@@ -130,14 +130,14 @@ return [
                         'GET desparasitacao' => 'desparasitacao',       //Lista da ficha-clinica da desparasitacao
                         'GET esterilizacao' => 'esterilizacao',         //Lista de ficha-clinica da Esterilizacao
                         'GET animal/{animal_id}' => 'por-animal',       //Lista da ficha-clinica dos animais (ex: ficha-clinica/animal/1)
-                        'POST fichaclinica' => 'postfichaclinica',     //Criar ficha-clinica
+                        'POST fichaclinica' => 'postfichaclinica',      //Criar ficha-clinica
                         'DELETE deletefichaclinica/fichaclinica/{fichaclinica}' => 'delete      fichaclinica',     //Remover ficha-clinica (ex:ficha-clinica/deletefichaclinica/fichaclinica/1)
                         'PUT putfichaclinica/fichaclinica/{fichaclinica}' => 'putfichaclinica',              //Atualizar ficha-clinica (ex:ficha-clinica/putfichaclinica/fichaclinica/2)
                     ],
                     'tokens' => [
                          '{id}' => '<id:\\d+>',
                          '{animal_id}' => '<animal_id:\\d+>',
-                         '{fichaclinica}' => '<fichaclinica:\d+>',
+                         '{fichaclinica}' => '<fichaclinica:\\d+>',
                     ],
 
                 ],
@@ -147,11 +147,15 @@ return [
                     'controller' => 'api/perfil',
                     'pluralize' => false,
                     'extraPatterns' => [
-                        'GET user/{user_id}' => 'por-user',
+                        'GET user/{user_id}' => 'por-user',   //Lista de perfil (ex: api/perfil/user/1)
+                        'POST postperfil' => 'postperfil',    //Criar perfil(ex:api/perfil/postperfil)
+                        'PUT putperfil/perfil/{perfil}' => 'putperfil', //Atualizar perfil (ex: api/perfil/putperfil/1)
+                        'DELETE deleteperfil/perfil/{perfil}' => 'deleteperfil' //Remover Perfil (ex:api/perfil/deleteperfil/perfil/1)
                     ],
                     'tokens' => [
                         '{id}' => '<id:\\d+>',
                         '{user_id}' => '<user_id:\\d+>',
+                        '{perfil}' => '<perfil:\\d+>'
                     ],
                 ]
             ],

@@ -70,4 +70,57 @@ class PerfilController extends ActiveController
         $this->checkAccess('por-user', $perfil);
         return $perfil;
     }
+
+
+    public function actionPostperfil()
+    {
+        $perfil = new $this->modelClass;
+        $perfil->load(\Yii::$app->request->getBodyParams(), '');
+
+        if ($perfil->save()) {
+            return $perfil;
+        }
+
+        return $perfil->getErrors();
+    }
+
+
+
+
+    public function actionPutperfil($perfil)
+    {
+        $model = ($this->modelClass)::findOne($perfil);
+
+        if ($model === null) {
+            throw new \yii\web\NotFoundHttpException('Perfil não encontrado.');
+        }
+
+        $this->checkAccess('update', $model);   // só o próprio (ou admin)
+
+        $model->load(\Yii::$app->request->getBodyParams(), '');
+
+        if ($model->save()) {
+            return $model;
+        }
+
+        \Yii::$app->response->setStatusCode(422);
+        return $model->getErrors();
+    }
+
+
+
+    public function actionDeleteperfil($perfil)
+    {
+        $model = ($this->modelClass)::findOne($perfil);
+
+        if ($model === null) {
+            throw new \yii\web\NotFoundHttpException('Perfil não encontrado.');
+        }
+
+        $this->checkAccess('delete', $model);
+
+        $model->delete();
+        return ['deleted' => 1];
+    }
+
 }
