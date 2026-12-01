@@ -157,7 +157,20 @@ return [
                         '{user_id}' => '<user_id:\\d+>',
                         '{perfil}' => '<perfil:\\d+>'
                     ],
-                ]
+
+                ],
+                [
+                    'class' => 'yii\rest\UrlRule',
+                    'controller' => 'api/notificacoes',
+                    'pluralize' => false,
+                    'extraPatterns' => [
+
+                    ],
+                    'tokens' => [
+                        '{id}' => '<id:\\d+>',
+                        '{notificaoes}' => '<notificacoes:\\d+>'
+                    ]
+                ],
             ],
         ],
     ],

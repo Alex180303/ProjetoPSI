@@ -3,6 +3,7 @@
 namespace common\models;
 
 use Yii;
+use common\Mosquitto\Cliente;
 
 /**
  * Esta e a classe de modelo para a tabela "adocao".
@@ -77,4 +78,48 @@ class Adocao extends \yii\db\ActiveRecord
         return $this->hasOne(User::class, ['id' => 'utilizador_id']);
     }
 
+
+
+    public function afterSave($insert, $changedAttributes)
+    {
+        parent::afterSave($insert, $changedAttributes);
+
+        $animal = $this->animal;
+        if (!$animal) {
+            return;
+        }
+
+        if ($insert) {
+            $this->notificar(
+                $animal->utilizador_id,
+                'Recebeste uma nova candidatura para ' . $animal->nome
+            );
+        } elseif (array_key_exists('estado', $changedAttributes)) {
+            $this->notificar(
+                $this->utilizador_id,
+                'A tua candidatura a ' . $animal->nome . ' passou a: ' . $this->estado
+            );
+        }
+    }
+
+    private function notificar($idDestinatario, $mensagem)
+    {
+        if (empty($idDestinatario)) {
+            return;
+        }
+
+        $n = new Notificacao();
+        $n->utilizador_id = $idDestinatario;
+        $n->mensagem = $mensagem;
+        $n->save(false);
+
+        Cliente::publicar(
+            "utilizador/{$idDestinatario}/notificacoes",
+            [
+                'id' => $n->id,
+                'mensagem' => $mensagem,
+                'adocao_id' => $this->id,
+            ]
+        );
+    }
 }
