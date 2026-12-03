@@ -108,6 +108,8 @@
       <excludeFolder url="file://$MODULE_DIR$/platAnimais/vendor/hail812/yii2-adminlte3" />
       <excludeFolder url="file://$MODULE_DIR$/platAnimais/vendor/npm-asset/bootstrap" />
       <excludeFolder url="file://$MODULE_DIR$/platAnimais/vendor/yiisoft/yii2-bootstrap4" />
+      <excludeFolder url="file://$MODULE_DIR$/platAnimais/vendor/myclabs/php-enum" />
+      <excludeFolder url="file://$MODULE_DIR$/platAnimais/vendor/php-mqtt/client" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />

@@ -42,7 +42,7 @@ class AnimalController extends Controller
                     'class' => AccessControl::class,
                     'rules' => [
                         ['actions' => ['index', 'view'], 'allow' => true, 'roles' => ['consultarAnimal']],
-                        ['actions' => ['create'],        'allow' => true, 'roles' => ['criarAnimal']],
+                        ['actions' => ['create'],        'allow' => true, 'roles' => ['publicarAnimal']],
                         ['actions' => ['update'],        'allow' => true, 'roles' => ['editarQualquerAnimal']],
                         ['actions' => ['delete'],        'allow' => true, 'roles' => ['eliminarQualquerAnimal']],
                     ],

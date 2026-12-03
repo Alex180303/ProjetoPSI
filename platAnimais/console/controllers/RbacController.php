@@ -5,6 +5,7 @@ namespace console\controllers;
 use Yii;
 use yii\console\Controller;
 use yii\console\ExitCode;
+USE common\models\User;
 
 class RbacController extends Controller
 {
@@ -138,7 +139,7 @@ class RbacController extends Controller
         $auth->addChild($associacao, $eliminarRegistoSaudeProprio);
         $auth->addChild($associacao, $avaliarCandidatura);
 
-        $admin = $auth->createRole('admin');
+        $admin = $auth->createRole(User::ROLE_ADMIN);
         $auth->add($admin);
 
         $acederBackoffice = $auth->createPermission('acederBackoffice');

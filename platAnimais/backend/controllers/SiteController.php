@@ -6,6 +6,11 @@ namespace backend\controllers;
 
 use backend\models\LoginForm;
 use yii\web\ForbiddenHttpException;
+use common\models\Animal;
+use common\models\Adocao;
+use common\models\Associacao;
+use common\models\FichaClinica;
+use common\models\User;
 use Yii;
 use yii\filters\AccessControl;
 use yii\filters\VerbFilter;
@@ -80,9 +85,19 @@ class SiteController extends Controller
     /**
      * Apresenta a página inicial (dashboard) do backoffice.
      */
-    public function actionIndex(): string
+    public function actionIndex()
     {
-        return $this->render('index');
+        return $this->render('index', [
+            'totalAnimais'     => Animal::find()->count(),
+            'totalAdocoes'     => Adocao::find()->count(),
+            'totalAssociacoes' => Associacao::find()->count(),
+            'totalFichas'      => FichaClinica::find()->count(),
+            'recentes'         => Adocao::find()
+                ->with(['animal', 'utilizador.perfil'])
+                ->orderBy(['data_submissao' => SORT_DESC])
+                ->limit(4)
+                ->all(),
+        ]);
     }
 
     /**
@@ -130,4 +145,6 @@ class SiteController extends Controller
 
         return $this->goHome();
     }
+
+
 }

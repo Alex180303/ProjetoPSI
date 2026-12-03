@@ -72,7 +72,7 @@ class SignupForm extends Model
         // depois atribuir o papel de anunciante/associação com
         // `yii rbac/assign <username> anunciante`.
         $auth = Yii::$app->authManager;
-        $adotante = $auth->getRole('adotante');
+        $adotante = $auth->getRole(User::ROLE_ADOTANTE);
         if ($adotante !== null) {
             $auth->assign($adotante, $user->getId());
         }

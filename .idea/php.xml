@@ -119,6 +119,8 @@
       <path value="$PROJECT_DIR$/platAnimais/vendor/almasaeed2010/adminlte" />
       <path value="$PROJECT_DIR$/platAnimais/vendor/hail812/yii2-adminlte3" />
       <path value="$PROJECT_DIR$/platAnimais/vendor/yiisoft/yii2-bootstrap4" />
+      <path value="$PROJECT_DIR$/platAnimais/vendor/php-mqtt/client" />
+      <path value="$PROJECT_DIR$/platAnimais/vendor/myclabs/php-enum" />
     </include_path>
   </component>
   <component name="PhpProjectSharedConfiguration" php_language_level="8.2" />

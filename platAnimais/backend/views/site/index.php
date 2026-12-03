@@ -1,57 +1,48 @@
 <?php
-/**
- * Ficheiro de view: platAnimais\backend\views\site\index.php
- *
- * View do controlador Site (paginas gerais, autenticacao e informacao).
- * Pagina inicial da area (home/dashboard): apresenta o conteudo de entrada ao utilizador.
- * Responsabilidade: renderizar a interface (HTML/formularios/widgets) com os dados fornecidos pelo controller.
- */
 
 use yii\helpers\Html;
 use yii\helpers\Url;
 
 /* @var $this \yii\web\View */
+/* @var $totalAnimais int */
+/* @var $totalAdocoes int */
+/* @var $totalAssociacoes int */
+/* @var $totalFichas int */
+/* @var $recentes common\models\Adocao[] */
 
 $this->title = 'Dashboard';
 
 $username = Yii::$app->user->isGuest ? 'Visitante' : Yii::$app->user->identity->username;
 
 $stats = [
-    [
-        'label' => 'Animais',
-        'value' => '128',
-        'icon' => 'fas fa-paw',
-        'class' => 'bg-info',
-        'url' => ['/animal/index'],
-    ],
-    [
-        'label' => 'Pedidos de adoção',
-        'value' => '36',
-        'icon' => 'fas fa-heart',
-        'class' => 'bg-success',
-        'url' => ['/adocao/index'],
-    ],
-    [
-        'label' => 'Associações',
-        'value' => '12',
-        'icon' => 'fas fa-building',
-        'class' => 'bg-warning',
-        'url' => ['/associacao/index'],
-    ],
-    [
-        'label' => 'Fichas de vacinação',
-        'value' => '74',
-        'icon' => 'fas fa-syringe',
-        'class' => 'bg-danger',
-        'url' => ['/ficha-clinica/index'],
-    ],
-];
-
-$recent = [
-    ['animal' => 'Boby', 'adotante' => 'Ana Silva', 'estado' => 'Pendente', 'badge' => 'warning', 'data' => '16/11/2026'],
-    ['animal' => 'Mimi', 'adotante' => 'Rui Costa', 'estado' => 'Aprovado', 'badge' => 'success', 'data' => '15/11/2026'],
-    ['animal' => 'Thor', 'adotante' => 'Marta Dias', 'estado' => 'Em análise', 'badge' => 'info', 'data' => '14/11/2026'],
-    ['animal' => 'Luna', 'adotante' => 'Pedro Nunes', 'estado' => 'Recusado', 'badge' => 'danger', 'data' => '13/11/2026'],
+        [
+                'label' => 'Animais',
+                'value' => (string) $totalAnimais,
+                'icon' => 'fas fa-paw',
+                'class' => 'bg-info',
+                'url' => ['/animal/index'],
+        ],
+        [
+                'label' => 'Pedidos de adoção',
+                'value' => (string) $totalAdocoes,
+                'icon' => 'fas fa-heart',
+                'class' => 'bg-success',
+                'url' => ['/adocao/index'],
+        ],
+        [
+                'label' => 'Associações',
+                'value' => (string) $totalAssociacoes,
+                'icon' => 'fas fa-building',
+                'class' => 'bg-warning',
+                'url' => ['/associacao/index'],
+        ],
+        [
+                'label' => 'Fichas de vacinação',
+                'value' => (string) $totalFichas,
+                'icon' => 'fas fa-syringe',
+                'class' => 'bg-danger',
+                'url' => ['/ficha-clinica/index'],
+        ],
 ];
 ?>
 <div class="container-fluid">
@@ -67,14 +58,7 @@ $recent = [
 
     <!-- Estatísticas -->
     <div class="row">
-        <?php
-/**
- * Ficheiro de view: platAnimais\backend\views\site\index.php
- *
- * View do controlador Site (páginas gerais, autenticação e informação).
- * Página inicial da área (home/dashboard): apresenta o conteúdo de entrada ao utilizador.
- * Responsabilidade: renderizar a interface (HTML/formulários/widgets) com os dados fornecidos pelo controller.
- */ foreach ($stats as $stat): ?>
+        <?php foreach ($stats as $stat): ?>
             <div class="col-lg-3 col-6">
                 <div class="small-box <?= $stat['class'] ?>">
                     <div class="inner">
@@ -89,14 +73,7 @@ $recent = [
                     </a>
                 </div>
             </div>
-        <?php
-/**
- * Ficheiro de view: platAnimais\backend\views\site\index.php
- *
- * View do controlador Site (páginas gerais, autenticação e informação).
- * Página inicial da área (home/dashboard): apresenta o conteúdo de entrada ao utilizador.
- * Responsabilidade: renderizar a interface (HTML/formulários/widgets) com os dados fornecidos pelo controller.
- */ endforeach; ?>
+        <?php endforeach; ?>
     </div>
 
     <div class="row">
@@ -115,36 +92,34 @@ $recent = [
                 <div class="card-body p-0">
                     <table class="table table-striped table-valign-middle mb-0">
                         <thead>
-                            <tr>
-                                <th>Animal</th>
-                                <th>Adotante</th>
-                                <th>Estado</th>
-                                <th class="text-right">Data</th>
-                            </tr>
+                        <tr>
+                            <th>Animal</th>
+                            <th>Adotante</th>
+                            <th>Estado</th>
+                            <th class="text-right">Data</th>
+                        </tr>
                         </thead>
                         <tbody>
-                            <?php
-/**
- * Ficheiro de view: platAnimais\backend\views\site\index.php
- *
- * View do controlador Site (páginas gerais, autenticação e informação).
- * Página inicial da área (home/dashboard): apresenta o conteúdo de entrada ao utilizador.
- * Responsabilidade: renderizar a interface (HTML/formulários/widgets) com os dados fornecidos pelo controller.
- */ foreach ($recent as $row): ?>
-                                <tr>
-                                    <td><?= Html::encode($row['animal']) ?></td>
-                                    <td><?= Html::encode($row['adotante']) ?></td>
-                                    <td><span class="badge badge-<?= $row['badge'] ?>"><?= Html::encode($row['estado']) ?></span></td>
-                                    <td class="text-right text-muted"><?= Html::encode($row['data']) ?></td>
-                                </tr>
-                            <?php
-/**
- * Ficheiro de view: platAnimais\backend\views\site\index.php
- *
- * View do controlador Site (páginas gerais, autenticação e informação).
- * Página inicial da área (home/dashboard): apresenta o conteúdo de entrada ao utilizador.
- * Responsabilidade: renderizar a interface (HTML/formulários/widgets) com os dados fornecidos pelo controller.
- */ endforeach; ?>
+                        <?php if (empty($recentes)): ?>
+                            <tr>
+                                <td colspan="4" class="text-center text-muted">Ainda não existem pedidos de adoção.</td>
+                            </tr>
+                        <?php endif; ?>
+
+                        <?php foreach ($recentes as $adocao): ?>
+                            <tr>
+                                <td><?= Html::encode($adocao->animal->nome ?? '—') ?></td>
+                                <td><?= Html::encode($adocao->utilizador->perfil->nome ?? $adocao->utilizador->username ?? '—') ?></td>
+                                <td>
+                                        <span class="badge badge-<?= $adocao->getEstadoBadge() ?>">
+                                            <?= Html::encode($adocao->getEstadoLabel()) ?>
+                                        </span>
+                                </td>
+                                <td class="text-right text-muted">
+                                    <?= Yii::$app->formatter->asDate($adocao->data_submissao, 'php:d/m/Y') ?>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
                         </tbody>
                     </table>
                 </div>

@@ -19,6 +19,28 @@ use common\Mosquitto\Cliente;
  */
 class Adocao extends \yii\db\ActiveRecord
 {
+    const ESTADO_PENDENTE   = 1;
+    const ESTADO_APROVADO   = 2;
+    const ESTADO_RECUSADO   = 0;
+
+    public static function estados(): array
+    {
+        return [
+            self::ESTADO_PENDENTE   => ['Pendente', 'Pendente'],
+            self::ESTADO_APROVADO   => ['Aprovado', 'Aprovado'],
+            self::ESTADO_RECUSADO   => ['Recusado', 'Recusado'],
+        ];
+    }
+
+    public function getEstadoLabel(): string
+    {
+        return self::estados()[$this->estado][1] ?? (string) $this->estado;
+    }
+
+    public function getEstadoBadge(): string
+    {
+        return self::estados()[$this->estado][0] ?? 'secondary';
+    }
 
 
     /**
@@ -97,7 +119,7 @@ class Adocao extends \yii\db\ActiveRecord
         } elseif (array_key_exists('estado', $changedAttributes)) {
             $this->notificar(
                 $this->utilizador_id,
-                'A tua candidatura a ' . $animal->nome . ' passou a: ' . $this->estado
+                'A tua candidatura a ' . $animal->nome . ' passou a: ' . $this->getEstadoLabel()
             );
         }
     }

@@ -127,8 +127,29 @@ class AdocaoController extends Controller
         return $this->redirect(['index']);
     }
 
+
+    public function actionAprovar($id)
+    {
+        return $this->mudarEstado($id, Adocao::ESTADO_APROVADO);
+    }
+
+
+    public function actionRecusar($id)
+    {
+        return $this->mudarEstado($id, Adocao::ESTADO_RECUSADO);
+    }
+
+
+    private function mudarEstado($id, $estado)
+    {
+        $model = $this->findModel($id);
+        $model->estado = $estado;
+        $model->save(false);
+
+        return $this->redirect(['index']);
+    }
+
     /**
-     * Localiza o modelo Adocao pelo ID; lança 404 se não encontrado.
      *
      * @param int $id ID
      * @return Adocao

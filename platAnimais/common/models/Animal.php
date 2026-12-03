@@ -26,6 +26,8 @@ use Yii;
 class Animal extends \yii\db\ActiveRecord
 {
 
+    const SEXO_MACHO = 0;
+    const SEXO_FEMEA = 1;
 
     /**
      * {@inheritdoc}
@@ -33,6 +35,19 @@ class Animal extends \yii\db\ActiveRecord
     public static function tableName()
     {
         return 'animal';
+    }
+
+    public static function sexos(): array
+    {
+        return [
+            self::SEXO_MACHO => 'Macho',
+            self::SEXO_FEMEA => 'Fêmea',
+        ];
+    }
+
+    public function getSexoLabel(): string
+    {
+        return self::sexos()[$this->sexo] ?? (string) $this->sexo;
     }
 
     /**
@@ -104,6 +119,21 @@ class Animal extends \yii\db\ActiveRecord
     public function getUtilizador()
     {
         return $this->hasOne(User::class, ['id' => 'utilizador_id']);
+    }
+
+    public function getRaca()
+    {
+        return $this->hasOne(Raca::class, ['especie_id' => 'especie_id', 'id' => 'raca_id']);
+    }
+
+    public function getPorte()
+    {
+        return $this->hasOne(Porte::class, ['id' => 'porte_id']);
+    }
+
+    public function getAssociacao()
+    {
+        return $this->hasOne(Associacao::class, ['id' => 'associacao_id']);
     }
 
 }

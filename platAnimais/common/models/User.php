@@ -30,6 +30,12 @@ class User extends ActiveRecord implements IdentityInterface
     public const STATUS_DELETED = 0;
     public const STATUS_INACTIVE = 9;
     public const STATUS_ACTIVE = 10;
+
+    public const ROLE_ADOTANTE = "adotante";
+    public const ROLE_ADMIN = "admin";
+    public const ROLE_ANUNCIANTE = "anunciante";
+    public const ROLE_ASSOCIACAO = "associacao";
+
     /**
      * {@inheritdoc}
      */
@@ -41,6 +47,11 @@ class User extends ActiveRecord implements IdentityInterface
     public function getPerfil()
     {
         return $this->hasOne(Perfil::class, ['utilizador_id' => 'id']);
+    }
+
+    public function getAssignments()
+    {
+        return $this->hasMany(AuthAssignment::class, ['user_id' => 'id']);
     }
     public function behaviors(): array
     {

@@ -1,11 +1,4 @@
 <?php
-/**
- * Ficheiro de view: platAnimais\backend\views\site\login.php
- *
- * View do controlador Site (paginas gerais, autenticacao e informacao).
- * Pagina de login: formulario de autenticacao processado por SiteController::actionLogin.
- * Responsabilidade: renderizar a interface (HTML/formularios/widgets) com os dados fornecidos pelo controller.
- */
 
 use yii\helpers\Html;
 use yii\widgets\ActiveForm;
