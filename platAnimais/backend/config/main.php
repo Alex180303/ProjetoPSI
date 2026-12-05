@@ -72,9 +72,12 @@ return [
                     'controller' => 'api/adocao',
                     'pluralize' => false,
                     'extraPatterns' => [
+                        'GET {id}' => 'view',
+                        'POST {id}' => 'create',
                         'PUT {id}/aprovado' => 'aprovado',          //Lista para a adocao ficar aprovado (ex: adocao/1/aprovado)
                         'PUT {id}/pendente' => 'pendente',          //Lista para a adocao ficar pendente
                         'PUT {id}/rejeitado' => 'rejeitado',        //Lista para a adocao ficar rejeitado
+                        'DELETE {id}' => 'delete'
                     ],
                     'tokens' => [
                         '{id}' => '<id:\\d+>',
@@ -112,8 +115,12 @@ return [
 
                 [
                     'class' => 'yii\rest\UrlRule',
-                    'controller' => 'api/associacao',
+                    'controller' => 'api/associacoes',
                     'extraPatterns' => [
+                        'GET associacoes' => 'associacoes',
+                        'POST associacoes' => 'postassociacoes',
+                        'PUT associacoes' => 'putassociacoes',
+                        'DELETE associacoes' => 'delassociacoes',
 
                     ],
                     'tokens' => [
@@ -131,7 +138,7 @@ return [
                         'GET esterilizacao' => 'esterilizacao',         //Lista de ficha-clinica da Esterilizacao
                         'GET animal/{animal_id}' => 'por-animal',       //Lista da ficha-clinica dos animais (ex: ficha-clinica/animal/1)
                         'POST fichaclinica' => 'postfichaclinica',      //Criar ficha-clinica
-                        'DELETE deletefichaclinica/fichaclinica/{fichaclinica}' => 'delete      fichaclinica',     //Remover ficha-clinica (ex:ficha-clinica/deletefichaclinica/fichaclinica/1)
+                        'DELETE deletefichaclinica/fichaclinica/{fichaclinica}' => 'deletefichaclinica',     //Remover ficha-clinica (ex:ficha-clinica/deletefichaclinica/fichaclinica/1)
                         'PUT putfichaclinica/fichaclinica/{fichaclinica}' => 'putfichaclinica',              //Atualizar ficha-clinica (ex:ficha-clinica/putfichaclinica/fichaclinica/2)
                     ],
                     'tokens' => [

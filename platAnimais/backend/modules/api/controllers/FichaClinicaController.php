@@ -4,6 +4,7 @@ namespace backend\modules\api\controllers;
 
 use Yii;
 use yii\rest\ActiveController;
+use yii\filters\auth\HttpBearerAuth;
 
 class FichaClinicaController extends ActiveController
 {
@@ -44,12 +45,14 @@ class FichaClinicaController extends ActiveController
 
     public function actionPostfichaclinica()
     {
+        $dados = Yii::$app->request->post();
+
         $fichamodel = new $this->modelClass;
         $fichamodel->vacinacao = 'sem';
         $fichamodel->desparasitacao = 'sem';
         $fichamodel->esterilizacao = 0;
         $fichamodel->historico_medico = 'sem';
-        $fichamodel->animal_id = 4;
+        $fichamodel->animal_id = $dados['animal_id'] ?? null;
         $fichamodel->save();
 
         return $fichamodel;
@@ -75,6 +78,18 @@ class FichaClinicaController extends ActiveController
             return $ficha;
         }
         return $ficha->getErrors();
+    }
+
+
+    public function behaviors()
+    {
+        $behaviors = parent::behaviors();
+
+        $behaviors['authenticator'] = [
+            'class' => HttpBearerAuth::class,
+        ];
+
+        return $behaviors;
     }
 
 
