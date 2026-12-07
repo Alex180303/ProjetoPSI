@@ -114,16 +114,17 @@ return [
 
                 [
                     'class' => 'yii\rest\UrlRule',
-                    'controller' => 'api/associacoes',     
+                    'controller' => 'api/associacoes',    //todo:: o get funciona com todos e o post/put/delete funciona só com admin
                     'extraPatterns' => [
-                        'GET associacoes' => 'associacoes',         //todo:: A funcionar
-                        'POST associacoes' => 'postassociacoes',    //todo::Não está a funcionar
-                        'PUT associacoes' => 'putassociacoes',      //todo::Não está a funcionar
-                        'DELETE associacoes' => 'delassociacoes',   //todo::Não está a funcionar
+                        'GET associacoes' => 'associacoes',         //(ex: api/associacoes)  //todo:: A funcionar
+                        'POST associacoes' => 'postassociacoes',    //(ex: api/associacoes) //todo:: A funcionar
+                        'PUT {id}' => 'putassociacoes',      //(ex: api/associacoes/{id})   //todo::A funcionar
+                        'DELETE {nomeassociacao}' => 'delassociacoes',  //(ex: api/associacoes/{nomeassociacoes}) //todo::A funcionar
 
                     ],
                     'tokens' => [
-                        '{id}' => '<id:\\d+>'
+                        '{id}' => '<id:\\d+>',
+                        '{nomeassociacao}' => '<nomeassociacao:\\w+>',
                     ]
                 ],
 
@@ -136,7 +137,7 @@ return [
                         'GET desparasitacao' => 'desparasitacao',                                             //Lista da ficha-clinica da desparasitacao
                         'GET esterilizacao' => 'esterilizacao',                                               //Lista de ficha-clinica da Esterilizacao
                         'GET animal/{animal_id}' => 'por-animal',                                             //Lista da ficha-clinica dos animais (ex: ficha-clinica/animal/1)
-                        'POST fichaclinica' => 'postfichaclinica',                                           //Criar ficha-clinica
+                        'POST fichaclinica' => 'postfichaclinica',                                           //Criar ficha-clinica  (ex:api/ficha-clinica/fichaclinica)
                         'DELETE deletefichaclinica/fichaclinica/{fichaclinica}' => 'deletefichaclinica',     //Remover ficha-clinica (ex:ficha-clinica/deletefichaclinica/fichaclinica/1)
                         'PUT putfichaclinica/fichaclinica/{fichaclinica}' => 'putfichaclinica',              //Atualizar ficha-clinica (ex:ficha-clinica/putfichaclinica/fichaclinica/2)
                     ],
@@ -150,11 +151,11 @@ return [
 
                 [
                     'class' => 'yii\rest\UrlRule',
-                    'controller' => 'api/perfil',
+                    'controller' => 'api/perfil',               //todo:: A funcionar tudo
                     'pluralize' => false,
                     'extraPatterns' => [
                         'GET user/{user_id}' => 'por-user',                                 //Lista de perfil (ex: api/perfil/user/1)
-                        'POST postperfil' => 'postperfil',                                  //Criar perfil(ex:api/perfil/postperfil)
+                        'POST postperfil' => 'postperfil',                                  //Criar perfil (ex:api/perfil/postperfil)
                         'PUT putperfil/perfil/{perfil}' => 'putperfil',                     //Atualizar perfil (ex: api/perfil/putperfil/1)
                         'DELETE deleteperfil/perfil/{perfil}' => 'deleteperfil'             //Remover Perfil (ex:api/perfil/deleteperfil/perfil/1)
                     ],
