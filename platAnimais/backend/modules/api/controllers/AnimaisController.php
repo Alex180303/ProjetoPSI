@@ -28,8 +28,10 @@ class AnimaisController extends ActiveController
     public function actionEspecie()
     {
         $animalModel = new $this->modelClass;
-        $recs = $animalModel::find()->select(['especie'])->all();
-        return $recs;
+        return $animalModel::find()
+            ->joinWith('especie')
+            ->asArray()
+            ->all();
     }
 
 
@@ -82,7 +84,11 @@ class AnimaisController extends ActiveController
     public function actionEspeciepornome($nomeanimal)
     {
         $animalModel = new $this->modelClass;
-        return $animalModel::find()->select(['especie'])->where(['nome' => $nomeanimal])->all();
+        return $animalModel::find()
+            ->joinWith('especie')
+            ->where(['animal.nome' => $nomeanimal])
+            ->asArray()
+            ->all();
     }
 
     public function actionPostanimalvazio()

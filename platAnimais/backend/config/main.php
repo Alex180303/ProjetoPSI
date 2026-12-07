@@ -26,7 +26,6 @@ return [
             'identityCookie' => ['name' => '_identity-backend', 'httpOnly' => true],
         ],
         'session' => [
-            // this is the name of the session cookie used for login on the backend
             'name' => 'advanced-backend',
         ],
         'log' => [
@@ -48,7 +47,7 @@ return [
             'rules' => [
                 [
                     'class' => 'yii\rest\UrlRule',
-                    'controller' => 'api/animais',
+                    'controller' => 'api/animais',          //todo:: A funcionar tudo
                     'pluralize' => false,
                     'extraPatterns' => [
                         'GET count' => 'count',                         // Contagem total de animais
@@ -69,7 +68,7 @@ return [
                 ],
                 [
                     'class' => 'yii\rest\UrlRule',
-                    'controller' => 'api/adocao',
+                    'controller' => 'api/adocao',               //todo:: A funcionar com acesso do admim ou com o dono
                     'pluralize' => false,
                     'extraPatterns' => [
                         'GET {id}' => 'view',
@@ -85,7 +84,7 @@ return [
                 ],
                 [
                     'class' => 'yii\rest\UrlRule',
-                    'controller' => 'api/especie',
+                    'controller' => 'api/especie',          //todo:: A funcionar
                     'extraPatterns' => [
                        ],
                     'tokens' => [
@@ -95,7 +94,7 @@ return [
 
                 [
                     'class' => 'yii\rest\UrlRule',
-                    'controller' => 'api/raca',
+                    'controller' => 'api/raca',           //todo:: A funcionar
                     'extraPatterns' => [
                     ],
                     'tokens' => [
@@ -105,7 +104,7 @@ return [
 
                 [
                     'class' => 'yii\rest\UrlRule',
-                    'controller' => 'api/porte',
+                    'controller' => 'api/porte',            //todo:: A funcionar
                     'extraPatterns' => [
                     ],
                     'tokens' => [
@@ -115,12 +114,12 @@ return [
 
                 [
                     'class' => 'yii\rest\UrlRule',
-                    'controller' => 'api/associacoes',
+                    'controller' => 'api/associacoes',     
                     'extraPatterns' => [
-                        'GET associacoes' => 'associacoes',
-                        'POST associacoes' => 'postassociacoes',
-                        'PUT associacoes' => 'putassociacoes',
-                        'DELETE associacoes' => 'delassociacoes',
+                        'GET associacoes' => 'associacoes',         //todo:: A funcionar
+                        'POST associacoes' => 'postassociacoes',    //todo::Não está a funcionar
+                        'PUT associacoes' => 'putassociacoes',      //todo::Não está a funcionar
+                        'DELETE associacoes' => 'delassociacoes',   //todo::Não está a funcionar
 
                     ],
                     'tokens' => [
@@ -130,14 +129,14 @@ return [
 
                 [
                     'class' => 'yii\rest\UrlRule',
-                    'controller' => 'api/ficha-clinica',
+                    'controller' => 'api/ficha-clinica',                //todo:: A funcionar tudo
                     'pluralize' => false,
                     'extraPatterns' => [
-                        'GET vacinacao' => 'vacinacao',                 //Lista da ficha-clinica das vacinacoes
-                        'GET desparasitacao' => 'desparasitacao',       //Lista da ficha-clinica da desparasitacao
-                        'GET esterilizacao' => 'esterilizacao',         //Lista de ficha-clinica da Esterilizacao
-                        'GET animal/{animal_id}' => 'por-animal',       //Lista da ficha-clinica dos animais (ex: ficha-clinica/animal/1)
-                        'POST fichaclinica' => 'postfichaclinica',      //Criar ficha-clinica
+                        'GET vacinacao' => 'vacinacao',                                                        //Lista da ficha-clinica das vacinacoes
+                        'GET desparasitacao' => 'desparasitacao',                                             //Lista da ficha-clinica da desparasitacao
+                        'GET esterilizacao' => 'esterilizacao',                                               //Lista de ficha-clinica da Esterilizacao
+                        'GET animal/{animal_id}' => 'por-animal',                                             //Lista da ficha-clinica dos animais (ex: ficha-clinica/animal/1)
+                        'POST fichaclinica' => 'postfichaclinica',                                           //Criar ficha-clinica
                         'DELETE deletefichaclinica/fichaclinica/{fichaclinica}' => 'deletefichaclinica',     //Remover ficha-clinica (ex:ficha-clinica/deletefichaclinica/fichaclinica/1)
                         'PUT putfichaclinica/fichaclinica/{fichaclinica}' => 'putfichaclinica',              //Atualizar ficha-clinica (ex:ficha-clinica/putfichaclinica/fichaclinica/2)
                     ],
@@ -154,10 +153,10 @@ return [
                     'controller' => 'api/perfil',
                     'pluralize' => false,
                     'extraPatterns' => [
-                        'GET user/{user_id}' => 'por-user',   //Lista de perfil (ex: api/perfil/user/1)
-                        'POST postperfil' => 'postperfil',    //Criar perfil(ex:api/perfil/postperfil)
-                        'PUT putperfil/perfil/{perfil}' => 'putperfil', //Atualizar perfil (ex: api/perfil/putperfil/1)
-                        'DELETE deleteperfil/perfil/{perfil}' => 'deleteperfil' //Remover Perfil (ex:api/perfil/deleteperfil/perfil/1)
+                        'GET user/{user_id}' => 'por-user',                                 //Lista de perfil (ex: api/perfil/user/1)
+                        'POST postperfil' => 'postperfil',                                  //Criar perfil(ex:api/perfil/postperfil)
+                        'PUT putperfil/perfil/{perfil}' => 'putperfil',                     //Atualizar perfil (ex: api/perfil/putperfil/1)
+                        'DELETE deleteperfil/perfil/{perfil}' => 'deleteperfil'             //Remover Perfil (ex:api/perfil/deleteperfil/perfil/1)
                     ],
                     'tokens' => [
                         '{id}' => '<id:\\d+>',
@@ -168,7 +167,7 @@ return [
                 ],
                 [
                     'class' => 'yii\rest\UrlRule',
-                    'controller' => 'api/notificacoes',
+                    'controller' => 'api/notificacoes',         //todo::A funicionar tudo
                     'pluralize' => false,
                     'extraPatterns' => [
 
