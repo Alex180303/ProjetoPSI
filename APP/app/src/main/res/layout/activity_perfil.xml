@@ -39,6 +39,7 @@
                         android:id="@+id/img_perfil"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
+                        android:contentDescription="fotoPerfil"
                         android:scaleType="centerCrop"
                         app:srcCompat="@drawable/ic_launcher_foreground" />
                 </com.google.android.material.card.MaterialCardView>
@@ -48,6 +49,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
+                    android:contentDescription="perfilText"
                     android:text="O meu perfil"
                     android:textSize="20sp"
                     android:textStyle="bold" />
@@ -127,6 +129,37 @@
                         android:layout_height="wrap_content"
                         android:orientation="vertical">
 
+                        <LinearLayout
+                            android:id="@+id/itemFavoritos"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="?attr/selectableItemBackground"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingHorizontal="16dp"
+                            android:paddingVertical="14dp">
+
+                            <ImageView
+                                android:id="@+id/FavImg"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"/>
+
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:layout_marginStart="16dp"
+                                android:text="@string/favoritos"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                app:srcCompat="@drawable/arrow" />
+                        </LinearLayout>
+
                         <View
                             android:layout_width="match_parent"
                             android:layout_height="1dp"
@@ -143,6 +176,7 @@
                             android:paddingVertical="14dp">
 
                             <ImageView
+                                android:id="@+id/descontosImg"
                                 android:layout_width="24dp"
                                 android:layout_height="24dp" />
 
@@ -176,6 +210,7 @@
                             android:paddingVertical="14dp">
 
                             <ImageView
+                                android:id="@+id/notifImg"
                                 android:layout_width="24dp"
                                 android:layout_height="24dp" />
 

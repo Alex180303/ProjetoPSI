@@ -94,31 +94,33 @@
                         android:orientation="horizontal">
 
                         <Button
+                            android:id="@+id/verMapaBtn"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
                             android:layout_marginEnd="4dp"
-                            style="@style/Widget.Material3.Button.OutlinedButton"
-                            android:text="Ver detalhes"
-                            android:textSize="12dp"
-                            android:textStyle="bold"
+                            android:layout_weight="1"
+                            android:text="Ver no mapa"
                             android:textColor="@color/azul_escuro"
-                            app:strokeColor="@color/azul_escuro"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
                             app:cornerRadius="16dp"
+                            app:strokeColor="@color/azul_escuro"
                             app:strokeWidth="2dp" />
 
                         <Button
+                            android:id="@+id/verAnimaisBtn"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
                             android:layout_marginStart="4dp"
-                            style="@style/Widget.Material3.Button.OutlinedButton"
-                            android:textSize="12dp"
-                            android:text="Ver detalhes"
-                            android:textStyle="bold"
+                            android:layout_weight="1"
+                            android:text="Ver animais"
                             android:textColor="@color/azul_escuro"
-                            app:strokeColor="@color/azul_escuro"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
                             app:cornerRadius="16dp"
+                            app:strokeColor="@color/azul_escuro"
                             app:strokeWidth="2dp" />
 
                     </LinearLayout>

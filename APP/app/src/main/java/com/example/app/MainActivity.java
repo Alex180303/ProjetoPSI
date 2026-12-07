@@ -25,6 +25,7 @@ public class MainActivity extends AppCompatActivity {
         });
         BottomNavigationView nav = findViewById(R.id.bottom_navigation);
         Navegacao.configurar(this, nav, R.id.nav_main);
+        setTitle("Petpanion");
     }
 
     public void onClickAnuncio(View view){
