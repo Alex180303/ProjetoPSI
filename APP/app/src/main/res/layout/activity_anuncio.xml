@@ -61,7 +61,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:gravity="center"
-                        android:text="Pastor Alemão • 1 ano"
+                        android:text="@string/pastor_alem_o_1_ano"
                         android:textSize="14sp"
                         app:layout_constraintTop_toBottomOf="@+id/txt_titulo"
                         app:layout_constraintStart_toStartOf="parent"

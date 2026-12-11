@@ -212,7 +212,8 @@
                             <ImageView
                                 android:id="@+id/notifImg"
                                 android:layout_width="24dp"
-                                android:layout_height="24dp" />
+                                android:layout_height="24dp"
+                                android:contentDescription="TODO" />
 
                             <TextView
                                 android:layout_width="0dp"

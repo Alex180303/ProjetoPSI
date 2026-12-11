@@ -3,4 +3,14 @@
     <string name="favoritos">Favoritos</string>
     <string name="fotoperfil">fotoPerfil</string>
     <string name="perfiltext">perfilText</string>
+    <string name="pastor_alem_o_1_ano">Pastor Alemão • 1 ano</string>
+    <string name="j_tens_conta_inicia_sess_o">Já tens conta? Inicia sessão</string>
+    <string name="criar_conta">Criar conta</string>
+    <string name="confirmar_password">Confirmar password</string>
+    <string name="password">Password</string>
+    <string name="email">Email</string>
+    <string name="nome_pr_prio">Nome próprio</string>
+    <string name="log_tipo_da_aplica_o">Logótipo da aplicação</string>
 </resources>
+
+

@@ -1,12 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
-    <color name="purple">#CA52FB</color>
-    <color name="azul_escuro">#001FFD</color>
-    <color name="azul">#03A9F4</color>
-    <color name="laranja">#FF9800</color>
-    <color name="vermelho">#FF0000</color>
+    <!-- Cores do mockup (tema escuro) -->
+    <color name="fundo">#0F1115</color>
+    <color name="fundo_card">#16191E</color>
+    <color name="contorno">#2A2E36</color>
+    <color name="titulo_azul">#A8BEFF</color>
+    <color name="texto_cinza">#9AA0AA</color>
+    <color name="texto_claro">#E6E8EC</color>
+    <color name="tag_fundo">#1E2A3D</color>
+    <color name="tag_texto">#C3D3F7</color>
+    <color name="laranja_mock">#F5A524</color>
+    <color name="laranja_escuro">#8A5208</color>
+    <color name="laranja_fundo">#2E2210</color>
+    <color name="foto_azul">#1C2A3D</color>
+    <color name="foto_amarelo">#2B2508</color>
+
+    <color name="azul">@color/titulo_azul</color>
+    <color name="azul_escuro">#1C2A3D</color>
+    <color name="purple">#6200EE</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="laranja">@color/laranja_mock</color>
+    <color name="vermelho">#F44336</color>
+    <style name="FotoArredondada">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">10dp</item>
+    </style>
+    <style name="IndicadorNav" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/laranja_escuro</item>
+        <item name="shapeAppearance">@style/IndicadorNavForma</item>
+    </style>
+    <style name="IndicadorNavForma">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">8dp</item>
+    </style>
+    <style name="BotaoFiltro" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">4dp</item>
+        <item name="android:paddingEnd">4dp</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/texto_claro</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="cornerRadius">10dp</item>
+        <item name="strokeColor">@color/contorno</item>
+        <item name="backgroundTint">@color/fundo_card</item>
+    </style>
+    <style name="Etiqueta">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginEnd">6dp</item>
+        <item name="android:background">@drawable/bg_tag</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:textColor">@color/tag_texto</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
 </resources>
-
-

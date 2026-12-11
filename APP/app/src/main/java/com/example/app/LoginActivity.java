@@ -1,15 +1,24 @@
 package com.example.app;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.util.Log;
 import android.util.Patterns;
 import android.view.View;
-
+import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.app.databinding.ActivityLoginBinding;
 
+import org.json.JSONObject;               //  para ler a resposta da API
+
+import java.io.OutputStream;              //  para enviar os dados
+import java.net.HttpURLConnection;        //  ligação ao servidor
+import java.net.URL;                      //  endereço da API
+import java.net.URLEncoder;               //  prepara o texto para enviar
+import java.util.Scanner;
 public class LoginActivity extends AppCompatActivity {
 
     private ActivityLoginBinding binding;
