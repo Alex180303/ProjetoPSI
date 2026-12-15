@@ -14,7 +14,7 @@ $this->title = 'Iniciar sessão';
         <div class="card-body login-card-body">
 
             <div class="login-logo">
-                <b>Plat</b>Animais
+                <b>Pet</b>Penion
             </div>
 
             <p class="login-box-msg">

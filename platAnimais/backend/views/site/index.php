@@ -51,7 +51,7 @@ $stats = [
     <div class="welcome-banner">
         <div>
             <h3 class="mb-1">Olá, <?= Html::encode($username) ?></h3>
-            <p class="mb-0">Bem-vindo ao back-office do PlatAnimais. Aqui podes gerir animais, associações e pedidos de adoção.</p>
+            <p class="mb-0">Bem-vindo ao back-office do PetPanion. Aqui podes gerir animais, associações e pedidos de adoção.</p>
         </div>
         <i class="fas fa-paw welcome-banner-icon" aria-hidden="true"></i>
     </div>

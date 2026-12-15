@@ -31,7 +31,7 @@ $username = Yii::$app->user->isGuest ? 'Visitante' : Yii::$app->user->identity->
 
     <a href="<?= Url::to(['/site/index']) ?>" class="brand-link">
         <span class="brand-icon" aria-hidden="true">&#128062;</span>
-        <span class="brand-text font-weight-light">PlatAnimais</span>
+        <span class="brand-text font-weight-light">PetPanion</span>
     </a>
 
     <div class="sidebar">
