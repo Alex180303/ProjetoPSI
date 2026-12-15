@@ -86,4 +86,8 @@ public class LoginActivity extends AppCompatActivity {
         startActivity(intent);
         finish();
     }
+
+    public void onClickRegistar(View view) {
+        startActivity(new Intent(this, SignupActivity.class));
+    }
 }
