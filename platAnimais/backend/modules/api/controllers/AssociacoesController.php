@@ -69,4 +69,7 @@ class AssociacoesController extends ActiveController
         }
         return $associacao->getErrors();
     }
+
+
+
 }
