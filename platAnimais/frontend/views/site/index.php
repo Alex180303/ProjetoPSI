@@ -22,7 +22,7 @@ $this->registerCssFile('@web/css/homepage.css');
 <section class="home-hero">
     <h1>Dá uma casa a quem mais precisa</h1>
     <p>Cães e gatos à espera de uma família. Encontra o teu novo melhor amigo perto de ti.</p>
-    <?= Html::a('Ver animais', ['animal/index'], ['class' => 'btn-home btn-home-primary']) ?>
+    <?= Html::a('Ver animais', ['animal/lista-animais'], ['class' => 'btn-home btn-home-primary']) ?>
 </section>
 
 <!-- Pesquisa (GET para a página de resultados) -->
@@ -58,7 +58,7 @@ $this->registerCssFile('@web/css/homepage.css');
 <section class="home-popular">
     <div class="home-popular-head">
         <h2>Anúncios populares</h2>
-        <?= Html::a('Ver todos', ['animal/index'], ['class' => 'home-link-orange']) ?>
+        <?= Html::a('Ver todos', ['animal/lista-animais'], ['class' => 'home-link-orange'])?>
     </div>
 
     <div class="home-grid">

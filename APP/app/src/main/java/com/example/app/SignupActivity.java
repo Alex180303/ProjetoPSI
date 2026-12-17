@@ -9,20 +9,20 @@ import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.android.volley.DefaultRetryPolicy;            // NOVO (Volley)
-import com.android.volley.Request;                       // NOVO (Volley)
-import com.android.volley.toolbox.StringRequest;         // NOVO (Volley)
-import com.android.volley.toolbox.Volley;                // NOVO (Volley)
+import com.android.volley.DefaultRetryPolicy;
+import com.android.volley.Request;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
 import com.example.app.databinding.ActivitySignupBinding;
 
-import org.json.JSONObject;                              // NOVO: para ler a resposta
+import org.json.JSONObject;                              // para ler a resposta
 
-import java.util.HashMap;                                // NOVO: para os dados a enviar
-import java.util.Map;                                    // NOVO
+import java.util.HashMap;                                //  para os dados a enviar
+import java.util.Map;                                    //
 
 public class SignupActivity extends AppCompatActivity {
 
-    // Endereço do register.php (10.0.2.2 é o teu PC, visto pelo emulador)
+    // Endereço do register.php (10.0.2.2 é o PC, visto pelo emulador)
     private static final String URL_REGISTO = "http://10.0.2.2/projetoPSI/APP/petpanion_api/register.php";
     private ActivitySignupBinding binding;
 
@@ -90,7 +90,7 @@ public class SignupActivity extends AppCompatActivity {
         criarConta(username, nome, email, password);
     }
 
-    // NOVO: envia os dados para o register.php usando o Volley
+    // envia os dados para o register.php usando o Volley
     private void criarConta(String username, String nome, String email, String password) {
         binding.btnRegistar.setEnabled(false); // evita dois cliques seguidos
 
@@ -130,7 +130,7 @@ public class SignupActivity extends AppCompatActivity {
         Volley.newRequestQueue(this).add(pedido);
     }
 
-    // NOVO: a conta foi criada, entra na app
+    // a conta foi criada, entra na app
     private void contaCriada(String nome, String email) {
         Toast.makeText(this, "Conta criada com sucesso", Toast.LENGTH_SHORT).show();
 
@@ -145,7 +145,7 @@ public class SignupActivity extends AppCompatActivity {
         finish();
     }
 
-    // NOVO: mostra o erro e volta a ativar o botão
+    // mostra o erro e volta a ativar o botão
     private void mostrarErro(String mensagem) {
         binding.btnRegistar.setEnabled(true);
         Toast.makeText(this, mensagem, Toast.LENGTH_LONG).show();

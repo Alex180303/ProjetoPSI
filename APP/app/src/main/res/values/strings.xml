@@ -11,6 +11,7 @@
     <string name="email">Email</string>
     <string name="nome_pr_prio">Nome próprio</string>
     <string name="log_tipo_da_aplica_o">Logótipo da aplicação</string>
+    <string name="username">Username</string>
 </resources>
 
 
