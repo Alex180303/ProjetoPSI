@@ -178,6 +178,32 @@ return [
                         '{notificaoes}' => '<notificacoes:\\d+>'
                     ]
                 ],
+                [
+                    'class' => 'yii\rest\UrlRule',
+                    'controller' => 'api/descontos',                //todo::A funicionar tudo,só o admin que consegue mecher
+                    'extraPatterns' => [
+                        'POST desconto' => 'postdesconto',              //Criar desconto (ex:api/descontos)
+                        'PUT {id}' => 'putdesconto',                    //Atualizar desconto (ex:api/descontos/1)
+                        'DELETE {id}' => 'deletedesconto',              //Deletar desconto (ex:api/descontos/1)
+                    ],
+                    'tokens' => [
+                        '{id}' => '<id:\\d+>',
+                        '{desconto}' => '<desconto:\\w+>'
+                        ]
+                ],
+                [
+                    'class' => 'yii\rest\UrlRule',
+                    'controller' => 'api/favoritos',            //todo::A funicionar tudo
+                    'extraPatterns' => [
+                        'GET' => 'getfavoritos',                        //Lista de favoritos (ex:api/favoritos)
+                        'POST {id}' => 'postfavorito',                  //Criar desconto (ex:api/favoritos/12)
+                        'DELETE {id}' => 'deletefavorito',              //Deletar desconto (ex:api/descontos/12)
+                    ],
+                    'tokens' => [
+                        '{id}' => '<id:\\d+>',
+                    ]
+                ],
+
             ],
         ],
     ],
