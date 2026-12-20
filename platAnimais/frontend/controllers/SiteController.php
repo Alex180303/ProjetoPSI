@@ -21,6 +21,7 @@ use yii\web\BadRequestHttpException;
 use yii\web\Controller;
 use yii\web\ErrorAction;
 use yii\web\Response;
+use common\models\Faq;
 
 /**
  * Controlador principal do frontend (site público e área de utilizador).
@@ -326,9 +327,16 @@ class SiteController extends Controller
     /**
      * Página de perguntas frequentes (FAQ).
      */
-    public function actionFaq(): string
+    public function actionFaq()
     {
-        return $this->render('faq');
+        $faqs = Faq::find()
+            ->where(['estado' => 1])
+            ->orderBy(['ordem' => SORT_ASC])
+            ->all();
+
+        return $this->render('faq', [
+            'faqs' => $faqs,
+        ]);
     }
 
     /**

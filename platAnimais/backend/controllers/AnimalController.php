@@ -10,6 +10,9 @@ use yii\filters\AccessControl;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
+use common\models\Fotografia;
+use yii\web\UploadedFile;
+use yii\helpers\FileHelper;
 
 /**
  * Controlador CRUD de Animais no backend.
@@ -42,9 +45,10 @@ class AnimalController extends Controller
                     'class' => AccessControl::class,
                     'rules' => [
                         ['actions' => ['index', 'view'], 'allow' => true, 'roles' => ['consultarAnimal']],
-                        ['actions' => ['create'],        'allow' => true, 'roles' => ['publicarAnimal']],
-                        ['actions' => ['update'],        'allow' => true, 'roles' => ['editarQualquerAnimal']],
-                        ['actions' => ['delete'],        'allow' => true, 'roles' => ['eliminarQualquerAnimal']],
+                        ['actions' => ['create'], 'allow' => true, 'roles' => ['publicarAnimal']],
+                        ['actions' => ['create'], 'allow' => true, 'roles' => ['criarAnimal']],
+                        ['actions' => ['update'], 'allow' => true, 'roles' => ['editarQualquerAnimal']],
+                        ['actions' => ['delete'],  'allow' => true, 'roles' => ['eliminarQualquerAnimal']],
                     ],
                 ],
             ]
@@ -94,9 +98,14 @@ class AnimalController extends Controller
         $model = new Animal();
 
         if ($this->request->isPost) {
-            // Carrega dados do POST e guarda na BD; em sucesso, redireciona para view.
-            if ($model->load($this->request->post()) && $model->save()) {
-                return $this->redirect(['view', 'id' => $model->id]);
+            // Carrega dados do POST, lê as fotos enviadas e guarda na BD.
+            if ($model->load($this->request->post())) {
+                $model->ficheiros = UploadedFile::getInstances($model, 'ficheiros');
+
+                if ($model->save()) {
+                    $this->guardarFotos($model);
+                    return $this->redirect(['view', 'id' => $model->id]);
+                }
             }
         } else {
             // Em GET, inicializa valores por defeito definidos no modelo/tabela.
@@ -119,9 +128,14 @@ class AnimalController extends Controller
     {
         $model = $this->findModel($id);
 
-        // Em POST com dados válidos, guarda alterações e redireciona para a view.
-        if ($this->request->isPost && $model->load($this->request->post()) && $model->save()) {
-            return $this->redirect(['view', 'id' => $model->id]);
+        // Em POST com dados válidos, guarda alterações e fotos e redireciona para a view.
+        if ($this->request->isPost && $model->load($this->request->post())) {
+            $model->ficheiros = UploadedFile::getInstances($model, 'ficheiros');
+
+            if ($model->save()) {
+                $this->guardarFotos($model);
+                return $this->redirect(['view', 'id' => $model->id]);
+            }
         }
 
         return $this->render('update', [
@@ -140,7 +154,17 @@ class AnimalController extends Controller
      */
     public function actionDelete($id)
     {
-        $this->findModel($id)->delete();
+        $model = $this->findModel($id);
+
+        // Apaga os ficheiros das fotos antes de remover o animal.
+        foreach ($model->fotografias as $foto) {
+            $ficheiro = Yii::getAlias('@backend/web/') . $foto->caminho;
+            if (is_file($ficheiro)) {
+                unlink($ficheiro);
+            }
+        }
+
+        $model->delete();
 
         return $this->redirect(['index']);
     }
@@ -161,5 +185,21 @@ class AnimalController extends Controller
         }
 
         throw new NotFoundHttpException('The requested page does not exist.');
+    }
+
+    protected function guardarFotos(Animal $model): void
+    {
+        $pasta = Yii::getAlias('@backend/web/uploads/animais');
+        FileHelper::createDirectory($pasta);
+
+        foreach ($model->ficheiros as $ficheiro) {
+            $nome = uniqid('animal' . $model->id . '_') . '.' . $ficheiro->extension;
+            if ($ficheiro->saveAs($pasta . '/' . $nome)) {
+                $foto = new Fotografia();
+                $foto->animal_id = $model->id;
+                $foto->caminho = 'uploads/animais/' . $nome;
+                $foto->save(false);
+            }
+        }
     }
 }

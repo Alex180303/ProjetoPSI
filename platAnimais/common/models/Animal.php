@@ -4,6 +4,7 @@ namespace common\models;
 
 use Yii;
 
+
 /**
  * Esta e a classe de modelo para a tabela "animal".
  *
@@ -25,6 +26,7 @@ use Yii;
  */
 class Animal extends \yii\db\ActiveRecord
 {
+    public $ficheiros;
 
     const SEXO_MACHO = 0;
     const SEXO_FEMEA = 1;
@@ -62,6 +64,7 @@ class Animal extends \yii\db\ActiveRecord
             [['descricao'], 'string'],
             [['nome'], 'string', 'max' => 100],
             [['cor'], 'string', 'max' => 50],
+            [['ficheiros'], 'file', 'skipOnEmpty' => true, 'extensions' => 'png, jpg, jpeg, webp', 'maxFiles' => 5, 'maxSize' => 2 * 1024 * 1024],
             [['especie_id'], 'exist', 'skipOnError' => true, 'targetClass' => Especie::class, 'targetAttribute' => ['especie_id' => 'id']],
             [['especie_id', 'raca_id'], 'exist', 'skipOnError' => true, 'targetClass' => Raca::class, 'targetAttribute' => ['especie_id' => 'especie_id', 'raca_id' => 'id'],
                 'when' => function ($model) {
@@ -82,6 +85,7 @@ class Animal extends \yii\db\ActiveRecord
             'idade' => 'Idade',
             'sexo' => 'Sexo',
             'cor' => 'Cor',
+            'ficheiros' => 'Fotografias',
             'descricao' => 'Descricao',
             'porte_id' => 'Porte ID',
             'especie_id' => 'Especie ID',
@@ -135,5 +139,33 @@ class Animal extends \yii\db\ActiveRecord
     {
         return $this->hasOne(Associacao::class, ['id' => 'associacao_id']);
     }
+
+    public function getFotografias()
+    {
+        return $this->hasMany(Fotografia::class, ['animal_id' => 'id']);
+    }
+
+    public function fields()
+    {
+        $fields = parent::fields();
+        $fields['fotografias'] = function () {
+            return array_map(
+                fn ($f) => \yii\helpers\Url::to('@web/' . $f->caminho, true),
+                $this->fotografias
+            );
+        };
+        return $fields;
+    }
+
+    public function temAdocoesAtivas(): bool
+    {
+        return Adocao::find()
+            ->where(['animal_id' => $this->id])
+            ->andWhere(['estado' => [Adocao::ESTADO_PENDENTE, Adocao::ESTADO_APROVADO]])
+            ->exists();
+    }
+
+
+
 
 }

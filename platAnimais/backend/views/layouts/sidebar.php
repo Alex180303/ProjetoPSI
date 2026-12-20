@@ -104,6 +104,13 @@ $username = Yii::$app->user->isGuest ? 'Visitante' : Yii::$app->user->identity->
                         <p>Notificações</p>
                     </a>
                 </li>
+                    <li class="nav-item">
+                        <a href="<?= Url::to(['/faq/index']) ?>"
+                           class="nav-link<?= $isActive('faq') ?>">
+                            <i class="nav-icon fas fa-question-circle"></i>
+                            <p>FAQ</p>
+                        </a>
+                    </li>
 
                 <li class="nav-item">
                     <a href="<?= Url::to(['/perfil/index']) ?>"

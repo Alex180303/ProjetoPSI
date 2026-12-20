@@ -203,6 +203,13 @@ return [
                         '{id}' => '<id:\\d+>',
                     ]
                 ],
+                [
+                    'class' => 'yii\rest\UrlRule',
+                    'controller' => 'api/fotografia',
+                    'extraPatterns' => [
+
+                    ]
+                ],
 
             ],
         ],

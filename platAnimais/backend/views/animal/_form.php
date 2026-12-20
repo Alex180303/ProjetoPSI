@@ -16,6 +16,7 @@ use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\widgets\ActiveForm;
+use common\models\Associacao;
 
 /** @var yii\web\View $this */
 /** @var common\models\Animal $model */
@@ -29,7 +30,7 @@ $racasJs = array_map(
 
     <div class="animal-form">
 
-        <?php $form = ActiveForm::begin(); ?>
+        <?php $form = ActiveForm::begin(['options' => ['enctype' => 'multipart/form-data']]); ?>
 
         <?= $form->field($model, 'nome')->textInput(['maxlength' => true]) ?>
 
@@ -58,7 +59,13 @@ $racasJs = array_map(
                 ['prompt' => 'Sem dono']
         ) ?>
 
-        <?= $form->field($model, 'associacao_id')->textInput() ?>
+        <?= $form->field($model, 'associacao_id')->dropDownList(
+                ArrayHelper::map(Associacao::find()->orderBy('nome')->all(), 'id', 'nome'),
+                ['prompt' => 'Sem associação']
+        ) ?>
+
+        <?= $form->field($model, 'ficheiros[]')->fileInput(['multiple' => true, 'accept' => 'image/*']) ?>
+
 
         <div class="form-group">
             <?= Html::submitButton('Guardar', ['class' => 'btn btn-success']) ?>
