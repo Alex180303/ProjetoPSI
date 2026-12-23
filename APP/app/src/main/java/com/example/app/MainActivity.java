@@ -59,14 +59,14 @@ public class MainActivity extends AppCompatActivity {
                             JSONObject o = resposta.getJSONObject(i);
                             animais.add(new Animal(o.getInt("id"), o.getString("nome"),
                                     o.getString("raca"), o.getString("idade"),
-                                    o.getString("localizacao")));
+                                    o.getString("localidade")));
                         }
                         adaptador.notifyDataSetChanged();
                     } catch (JSONException e) {
                         Toast.makeText(this, "Resposta inválida do servidor", Toast.LENGTH_LONG).show();
                     }
                 },
-                erro -> Toast.makeText(this, "Não foi possível ligar ao servidor", Toast.LENGTH_LONG).show());
+                erro -> Toast.makeText(this, "Erro: " + erro.toString(), Toast.LENGTH_LONG).show());
 
         Volley.newRequestQueue(this).add(pedido);
     }
