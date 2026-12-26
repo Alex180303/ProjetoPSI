@@ -7,7 +7,7 @@ use yii\rest\ActiveController;
 
 class FavoritosController extends ActiveController
 {
-    public $modelClass = 'common\models\favoritos';
+    public $modelClass = 'common\models\Favoritos';
 
     public function behaviors()
     {
