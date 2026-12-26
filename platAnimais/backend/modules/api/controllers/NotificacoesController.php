@@ -7,5 +7,5 @@ use yii\web\NotFoundHttpException;
 
 class NotificacoesController extends ActiveController
 {
-    public $modelClass = 'common\models\notificacao';
+    public $modelClass = 'common\models\Notificacao';
 }
