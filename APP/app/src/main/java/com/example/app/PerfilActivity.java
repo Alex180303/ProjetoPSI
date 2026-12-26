@@ -69,6 +69,9 @@ public class PerfilActivity extends AppCompatActivity {
                 prefs.edit().putBoolean("biometria", isChecked).apply());
     }
 
+    public void onClickFavoritos(View view) {
+        startActivity(new Intent(this, FavoritosActivity.class));
+    }
     public void onClickGuardar(View view) {
         binding.tilNome.setError(null);
 

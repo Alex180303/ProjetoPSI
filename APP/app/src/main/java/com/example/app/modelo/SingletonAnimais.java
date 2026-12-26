@@ -1,0 +1,66 @@
+package com.example.app.modelo;
+
+import android.content.Context;
+import android.widget.Toast;
+
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.toolbox.JsonArrayRequest;
+import com.android.volley.toolbox.Volley;
+import com.example.app.modelo.Animal;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+
+public class SingletonAnimais {
+
+    public static final String BASE_URL = "http://10.0.2.2/projetoPSI/APP/petpanion_api/";
+    private static SingletonAnimais INSTANCE = null;
+    private static RequestQueue volleyQueue = null;
+    private AnimaisListener animaisListener;
+    public RequestQueue getQueue() { return volleyQueue; }
+
+    // a Activity implementa isto para receber a lista quando a API responder
+    public interface AnimaisListener {
+        void onAnimaisCarregados(ArrayList<Animal> animais);
+    }
+
+    public static synchronized SingletonAnimais getInstance(Context context) {
+        if (INSTANCE == null) {
+            INSTANCE = new SingletonAnimais();
+            volleyQueue = Volley.newRequestQueue(context.getApplicationContext());
+        }
+        return INSTANCE;
+    }
+
+    private SingletonAnimais() { }
+
+    public void setAnimaisListener(AnimaisListener listener) {
+        this.animaisListener = listener;
+    }
+
+    // parametros: por exemplo "sexo=Fêmea&porte=Médio" ou "ids=5,8"
+    public void getAnimaisAPI(Context context, String parametros) {
+        JsonArrayRequest pedido = new JsonArrayRequest(Request.Method.GET,
+                BASE_URL + "animais.php?" + parametros, null,
+                resposta -> {
+                    ArrayList<Animal> lista = new ArrayList<>();
+                    try {
+                        for (int i = 0; i < resposta.length(); i++) {
+                            JSONObject o = resposta.getJSONObject(i);
+                            lista.add(new Animal(o.getInt("id"), o.getString("nome"),
+                                    o.getString("raca"), o.getString("idade"),
+                                    o.getString("localidade")));
+                        }
+                    } catch (JSONException e) {
+                        Toast.makeText(context, "Resposta inválida do servidor", Toast.LENGTH_LONG).show();
+                    }
+                    if (animaisListener != null) animaisListener.onAnimaisCarregados(lista);
+                },
+                erro -> Toast.makeText(context, "Não foi possível ligar ao servidor", Toast.LENGTH_LONG).show());
+
+        volleyQueue.add(pedido);
+    }
+}

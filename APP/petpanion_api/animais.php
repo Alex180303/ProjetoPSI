@@ -15,6 +15,11 @@ foreach ($filtros as $parametro => $coluna) {
         $where .= " AND $coluna = '$valor'";
     }
 }
+    // favoritos: animais.php?ids=5,8,12 devolve só esses animais
+    if (!empty($_GET["ids"])) {
+        $ids = implode(",", array_map("intval", explode(",", $_GET["ids"])));
+        $where .= " AND animal.id IN ($ids)";
+    }
 
 $resultado = $conn->query("SELECT animal.id, animal.nome, animal.idade, animal.localidade, raca.nome AS raca
                            FROM animal

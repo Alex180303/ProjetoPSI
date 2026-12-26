@@ -93,7 +93,7 @@ public class AnuncioActivity extends AppCompatActivity {
 
     public void onClickFichaClinica(View view) {
         Intent intent = new Intent(this, FichaClinicaActivity.class);
-        intent.putExtra(ID, animalId);
+        intent.putExtra(FichaClinicaActivity.ID, animalId);
         startActivity(intent);
     }
 
