@@ -8,7 +8,7 @@ use yii\filters\AccessControl;
 
 class DescontosController extends ActiveController
 {
-    public $modelClass = 'common\models\desconto';
+    public $modelClass = 'common\models\Desconto';
 
 
     public function behaviors()
