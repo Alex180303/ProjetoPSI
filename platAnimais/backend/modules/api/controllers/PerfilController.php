@@ -4,6 +4,7 @@ namespace backend\modules\api\controllers;
 
 use yii\data\ActiveDataProvider;
 use yii\filters\auth\HttpBasicAuth;
+use yii\filters\auth\HttpBearerAuth;
 use yii\rest\ActiveController;
 use yii\web\ForbiddenHttpException;
 use yii\web\NotFoundHttpException;
@@ -17,7 +18,7 @@ class PerfilController extends ActiveController
     {
         $behaviors = parent::behaviors();
         $behaviors['authenticator'] = [
-            'class' => HttpBasicAuth::className(),
+            'class' => HttpBearerAuth::className(),
             'auth' => [$this, 'auth'],
         ];
         return $behaviors;
