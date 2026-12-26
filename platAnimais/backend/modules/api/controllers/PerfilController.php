@@ -18,20 +18,16 @@ class PerfilController extends ActiveController
     {
         $behaviors = parent::behaviors();
         $behaviors['authenticator'] = [
-            'class' => HttpBearerAuth::className(),
-            'auth' => [$this, 'auth'],
+            'class' => HttpBearerAuth::className()
         ];
         return $behaviors;
     }
 
-    public function auth($username, $password)
+    public function beforeAction($action)
     {
-        $user = \common\models\User::findByUsername($username);
-        if ($user && $user->validatePassword($password)) {
-            $this->user = $user;   // guardar user autenticado
-            return $user;
-        }
-        throw new ForbiddenHttpException('No authentication'); // 403
+        $ok = parent::beforeAction($action);
+        $this->user = \Yii::$app->user->identity;
+        return $ok;
     }
 
     public function actions()
