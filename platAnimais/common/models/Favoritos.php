@@ -20,7 +20,7 @@ class Favoritos extends \yii\db\ActiveRecord
      */
     public static function tableName()
     {
-        return 'Favorito';
+        return 'favorito';
     }
 
     /**
