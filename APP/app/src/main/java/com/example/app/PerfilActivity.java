@@ -54,8 +54,8 @@ public class PerfilActivity extends AppCompatActivity {
             binding.tilEmail.getEditText().setText(email);
         }
 
-        // Nome: mostrar o que está em memória
-        String nome = Sessao.nome;
+        // Nome:
+        String nome = getSharedPreferences("app", MODE_PRIVATE).getString("NOME", "");
         if (binding.tilNome.getEditText() != null) {
             binding.tilNome.getEditText().setText(nome);
         }
@@ -83,6 +83,8 @@ public class PerfilActivity extends AppCompatActivity {
 
         Sessao.nome = nome;
 
+        getSharedPreferences("app", MODE_PRIVATE).edit().putString("NOME", nome).apply();
+
         binding.txtNomePerfil.setText(nome);
         Toast.makeText(this, "Alterações guardadas", Toast.LENGTH_SHORT).show();
     }
@@ -92,7 +94,7 @@ public class PerfilActivity extends AppCompatActivity {
     }
 
     public void onClickTerminarSessao(View view) {
-        getSharedPreferences("app", MODE_PRIVATE).edit().remove("EMAIL").apply();
+        getSharedPreferences("app", MODE_PRIVATE).edit().remove("EMAIL").remove("NOME").apply();
         Sessao.nome = "";
 
         Intent intent = new Intent(this, LoginActivity.class);

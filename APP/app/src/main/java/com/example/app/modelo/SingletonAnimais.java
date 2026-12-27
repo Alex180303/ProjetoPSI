@@ -1,6 +1,7 @@
 package com.example.app.modelo;
 
 import android.content.Context;
+import android.net.Uri;
 import android.widget.Toast;
 
 import com.android.volley.Request;
@@ -13,7 +14,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
-
+import android.net.Uri;
 public class SingletonAnimais {
 
     public static final String BASE_URL = "http://10.0.2.2/projetoPSI/APP/petpanion_api/";
@@ -58,6 +59,36 @@ public class SingletonAnimais {
                         Toast.makeText(context, "Resposta inválida do servidor", Toast.LENGTH_LONG).show();
                     }
                     if (animaisListener != null) animaisListener.onAnimaisCarregados(lista);
+                },
+                erro -> Toast.makeText(context, "Não foi possível ligar ao servidor", Toast.LENGTH_LONG).show());
+
+        volleyQueue.add(pedido);
+    }
+
+    public interface PedidosListener {
+        void onPedidosCarregados(ArrayList<Pedido> pedidos);
+    }
+    private PedidosListener pedidosListener;
+
+    public void setPedidosListener(PedidosListener listener) {
+        this.pedidosListener = listener;
+    }
+
+    public void getPedidosAPI(Context context, String email) {
+        JsonArrayRequest pedido = new JsonArrayRequest(Request.Method.GET,
+                BASE_URL + "pedidos.php?email=" + Uri.encode(email), null,
+                resposta -> {
+                    ArrayList<Pedido> lista = new ArrayList<>();
+                    try {
+                        for (int i = 0; i < resposta.length(); i++) {
+                            JSONObject o = resposta.getJSONObject(i);
+                            lista.add(new Pedido(o.getInt("id"), o.getString("animal"),
+                                    o.getString("data_submissao"), o.getString("estado")));
+                        }
+                    } catch (JSONException e) {
+                        Toast.makeText(context, "Resposta inválida do servidor", Toast.LENGTH_LONG).show();
+                    }
+                    if (pedidosListener != null) pedidosListener.onPedidosCarregados(lista);
                 },
                 erro -> Toast.makeText(context, "Não foi possível ligar ao servidor", Toast.LENGTH_LONG).show());
 

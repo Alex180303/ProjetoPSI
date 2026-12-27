@@ -10,14 +10,23 @@ import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.android.volley.Request;
+import com.android.volley.toolbox.StringRequest;
 import com.example.app.databinding.ActivityLoginBinding;
+import com.example.app.modelo.SingletonAnimais;
 
 import org.json.JSONObject;               //  para ler a resposta da API
-
+import com.android.volley.Request;
+import com.android.volley.toolbox.StringRequest;
+import com.example.app.modelo.SingletonAnimais;
+import java.util.HashMap;
+import java.util.Map;
 import java.io.OutputStream;              //  para enviar os dados
 import java.net.HttpURLConnection;        //  ligação ao servidor
 import java.net.URL;                      //  endereço da API
 import java.net.URLEncoder;               //  prepara o texto para enviar
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Scanner;
 public class LoginActivity extends AppCompatActivity {
 
@@ -55,15 +64,38 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
         //Toast.makeText(this, "Login efetuado com sucesso", Toast.LENGTH_SHORT).show();
-        Intent intent= new Intent(this, MainActivity.class);
-        getSharedPreferences("app", MODE_PRIVATE)
-                .edit()
-                .putString("EMAIL", email)
-                .apply();
+        final String emailFinal = email, passwordFinal = password;
 
-        intent.putExtra("EMAIL", email);
-        startActivity(intent);
-        finish();
+        StringRequest pedido = new StringRequest(Request.Method.POST,
+                SingletonAnimais.BASE_URL + "login.php",
+                resposta -> {
+                    try {
+                        JSONObject json = new JSONObject(resposta);
+                        if (!json.getBoolean("success")) {
+                            Toast.makeText(this, json.getString("message"), Toast.LENGTH_LONG).show();
+                            return;
+                        }
+                        Sessao.nome = json.getString("nome");
+                        getSharedPreferences("app", MODE_PRIVATE).edit()
+                                .putString("EMAIL", json.getString("email"))
+                                .putString("NOME", Sessao.nome)
+                                .apply();
+                        startActivity(new Intent(this, MainActivity.class));
+                        finish();
+                    } catch (org.json.JSONException e) {
+                        Toast.makeText(this, "Resposta inválida do servidor", Toast.LENGTH_LONG).show();
+                    }
+                },
+                erro -> Toast.makeText(this, "Não foi possível ligar ao servidor", Toast.LENGTH_LONG).show()) {
+            @Override
+            protected Map<String, String> getParams() {
+                Map<String, String> dados = new HashMap<>();
+                dados.put("email", emailFinal);
+                dados.put("password", passwordFinal);
+                return dados;
+            }
+        };
+        SingletonAnimais.getInstance(this).getQueue().add(pedido);
     }
 
 

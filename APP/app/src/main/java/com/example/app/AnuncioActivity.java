@@ -61,34 +61,7 @@ public class AnuncioActivity extends AppCompatActivity {
 
     private void configurarNavegacao() {
         BottomNavigationView nav = findViewById(R.id.bottom_navigation);
-        nav.setSelectedItemId(R.id.nav_main);
-
-        nav.setOnItemSelectedListener(item -> {
-            int itemId = item.getItemId();
-            if (itemId == R.id.nav_main) {
-                abrirDestino(MainActivity.class);
-                return true;
-            } else if (itemId == R.id.nav_publicar) {
-                abrirDestino(PublicarActivity.class);
-                return true;
-            } else if (itemId == R.id.nav_prefile) { // Confirma se no XML é nav_profile
-                abrirDestino(PerfilActivity.class);
-                return true;
-            }
-            return false;
-        });
-
-        nav.setOnItemReselectedListener(item -> {
-            if (item.getItemId() == R.id.nav_main) {
-                abrirDestino(MainActivity.class);
-            }
-        });
-    }
-
-    private void abrirDestino(Class<?> destino) {
-        Intent intent = new Intent(this, destino);
-        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-        startActivity(intent);
+        Navegacao.configurar(this, nav, R.id.nav_main, false);
     }
 
     public void onClickFichaClinica(View view) {
@@ -99,7 +72,7 @@ public class AnuncioActivity extends AppCompatActivity {
 
     public void onClickPedirAdocao(View view) {
         Intent intent = new Intent(this, PedirAdocaoActivity.class);
-        intent.putExtra(ID, animalId);
+        intent.putExtra(PedirAdocaoActivity.ANIMAL_ID, animalId);
         startActivity(intent);
     }
 
