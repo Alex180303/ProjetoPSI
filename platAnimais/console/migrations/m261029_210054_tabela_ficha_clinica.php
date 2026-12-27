@@ -18,7 +18,7 @@ class m261029_210054_tabela_ficha_clinica extends Migration
             'animal_id'        => $this->integer()->notNull(),
             'vacinacao'        => $this->text()->null(),
             'desparasitacao'   => $this->text()->null(),
-            'esterilizacao'    => $this->boolean()->notNull()->defaultValue(0),
+            'esterilizacao'    => $this->string(30)->null(),   // era boolean; agora "Sim" ou "Não"
             'historico_medico' => $this->text()->null(),
         ], $tableOptions);
 

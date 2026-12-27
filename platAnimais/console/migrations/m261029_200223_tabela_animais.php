@@ -17,9 +17,10 @@ class m261029_200223_tabela_animais extends Migration
             'id'            => $this->primaryKey(),
             'nome'          => $this->string(100)->notNull(),
             'idade'         => $this->integer()->null(),
-            'sexo'          => $this->smallInteger()->notNull(),
+            'sexo'          => $this->string(10)->notNull(),   // era smallInteger; agora "Macho" ou "Fêmea"
             'cor'           => $this->string(50)->null(),
             'descricao'     => $this->text()->null(),
+            'localidade'    => $this->string(100)->null(),     // NOVA
             'porte_id'      => $this->integer()->null(),
             'especie_id'    => $this->integer()->notNull(),
             'raca_id'       => $this->integer()->null(),
