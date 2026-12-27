@@ -14,6 +14,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.app.databinding.ActivityPerfilBinding;
+import com.example.app.modelo.SingletonAnimais;
 
 public class PerfilActivity extends AppCompatActivity {
 
@@ -75,18 +76,19 @@ public class PerfilActivity extends AppCompatActivity {
     public void onClickGuardar(View view) {
         binding.tilNome.setError(null);
 
-        String nome = textoDe(binding.tilNome.getEditText());
+        String nome = lerTexto(binding.tilNome.getEditText());
         if (nome.isEmpty()) {
             binding.tilNome.setError("Nome obrigatório");
             return;
         }
+        String email = getSharedPreferences("app", MODE_PRIVATE).getString("EMAIL", "");
 
-        Sessao.nome = nome;
-
-        getSharedPreferences("app", MODE_PRIVATE).edit().putString("NOME", nome).apply();
-
-        binding.txtNomePerfil.setText(nome);
-        Toast.makeText(this, "Alterações guardadas", Toast.LENGTH_SHORT).show();
+        SingletonAnimais.getInstance(this).setPerfilListener(() -> {
+            Sessao.nome = nome;
+            getSharedPreferences("app", MODE_PRIVATE).edit().putString("NOME", nome).apply();
+            binding.txtNomePerfil.setText(nome);
+        });
+        SingletonAnimais.getInstance(this).guardarNomeAPI(this, email, nome);
     }
 
     public void onClickAlterarPassword(View view) {
@@ -102,7 +104,7 @@ public class PerfilActivity extends AppCompatActivity {
         startActivity(intent);
     }
 
-    private String textoDe(EditText campo) {
+    private String lerTexto(EditText campo) {
         return campo == null ? "" : campo.getText().toString().trim();
     }
 }

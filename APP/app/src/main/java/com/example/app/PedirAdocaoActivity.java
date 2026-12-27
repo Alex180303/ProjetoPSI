@@ -60,10 +60,6 @@ public class PedirAdocaoActivity extends AppCompatActivity {
         etData.setEnabled(false); // a data não se edita
     }
 
-    public void cancelarPedido(View botao2){
-        Intent intent = new Intent(this, AnuncioActivity.class);
-        startActivity(intent);
-    }
     // Envia o pedido para o adocao.php e, se correr bem, vai para a lista de pedidos
     public void submeterPedido(View view) {
         int animalId = getIntent().getIntExtra(ANIMAL_ID, -1);
@@ -81,7 +77,7 @@ public class PedirAdocaoActivity extends AppCompatActivity {
                         JSONObject json = new JSONObject(resposta);
                         Toast.makeText(this, json.getString("message"), Toast.LENGTH_LONG).show();
                         if (json.getBoolean("success")) {
-                            startActivity(new Intent(this, PedidosActivity.class));
+                            startActivity(new Intent(this, PedidosFragment.class));
                             finish(); // o botão "voltar" não regressa a este formulário
                         } else {
                             view.setEnabled(true);
@@ -107,5 +103,9 @@ public class PedirAdocaoActivity extends AppCompatActivity {
 
         pedido.setRetryPolicy(new DefaultRetryPolicy(5000, 0, 1f)); // não repete (evita pedidos duplicados)
         SingletonAnimais.getInstance(this).getQueue().add(pedido);
+    }
+
+    public void cancelarPedido(View botao2){
+        finish();
     }
 }
