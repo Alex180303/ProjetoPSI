@@ -10,13 +10,14 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.app.adapters.ListaPedidosAdaptador;
+import com.example.app.adaptadores.ListaPedidosAdaptador;
+import com.example.app.listeners.PedidosListener;
 import com.example.app.modelo.Pedido;
 import com.example.app.modelo.SingletonAnimais;
 
 import java.util.ArrayList;
 
-public class PedidosFragment extends Fragment {
+public class PedidosFragment extends Fragment implements PedidosListener {
     private ArrayList<Pedido> pedidos = new ArrayList<>();
     private ListaPedidosAdaptador adaptador;
 
@@ -34,13 +35,15 @@ public class PedidosFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-        SingletonAnimais.getInstance(requireContext()).setPedidosListener(lista -> {
-            pedidos.clear();
-            pedidos.addAll(lista);
-            adaptador.notifyDataSetChanged();
-        });
         String email = requireContext().getSharedPreferences("app", Context.MODE_PRIVATE)
                 .getString("EMAIL", "");
-        SingletonAnimais.getInstance(requireContext()).getPedidosAPI(requireContext(), email);
+        SingletonAnimais.getInstance(requireContext()).getPedidosAPI(requireContext(), email, this);
+    }
+
+    @Override
+    public void onRefreshListaPedidos(ArrayList<Pedido> lista) {
+        pedidos.clear();
+        pedidos.addAll(lista);
+        adaptador.notifyDataSetChanged();
     }
 }

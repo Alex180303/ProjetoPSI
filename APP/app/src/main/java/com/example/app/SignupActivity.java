@@ -9,28 +9,20 @@ import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.android.volley.DefaultRetryPolicy;
-import com.android.volley.Request;
-import com.android.volley.toolbox.StringRequest;
-import com.android.volley.toolbox.Volley;
 import com.example.app.databinding.ActivitySignupBinding;
+import com.example.app.modelo.SingletonAnimais;
 
-import org.json.JSONObject;                              // para ler a resposta
-
-import java.util.HashMap;                                //  para os dados a enviar
-import java.util.Map;                                    //
+import java.util.HashMap;
+import java.util.Map;
 
 public class SignupActivity extends AppCompatActivity {
 
-    // Endereço do register.php (10.0.2.2 é o PC, visto pelo emulador)
-    private static final String URL_REGISTO = "http://10.0.2.2/projetoPSI/APP/petpanion_api/register.php";
     private ActivitySignupBinding binding;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-
         binding = ActivitySignupBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
     }
@@ -86,87 +78,48 @@ public class SignupActivity extends AppCompatActivity {
             return;
         }
 
-        // Tudo certo: envia os dados para o servidor
         criarConta(username, nome, email, password);
     }
 
-    // envia os dados para o register.php usando o Volley
+    // envia os dados para o register.php através do Singleton
     private void criarConta(String username, String nome, String email, String password) {
         binding.btnRegistar.setEnabled(false); // evita dois cliques seguidos
 
-        // 1. Se o servidor responder: lê a resposta
-        StringRequest pedido = new StringRequest(Request.Method.POST, URL_REGISTO,
-                resposta -> {
-                    try {
-                        JSONObject json = new JSONObject(resposta);
-                        if (json.getBoolean("success")) {
-                            contaCriada(nome, email);
-                        } else {
-                            mostrarErro(json.getString("message"));
-                        }
-                    } catch (Exception e) {
-                        mostrarErro("Resposta inválida do servidor");
-                    }
-                },
-                // 2. Se não conseguir ligar ao servidor
-                erro -> mostrarErro("Não foi possível ligar ao servidor")
-        ) {
-            // 3. Os dados que vão ser enviados (o PHP recebe-os em $_POST)
-            @Override
-            protected Map<String, String> getParams() {
-                Map<String, String> dados = new HashMap<>();
-                dados.put("username", username);
-                dados.put("nome", nome);
-                dados.put("email", email);
-                dados.put("password", password);
-                return dados;
-            }
-        };
+        Map<String, String> dados = new HashMap<>();
+        dados.put("username", username);
+        dados.put("nome", nome);
+        dados.put("email", email);
+        dados.put("password", password);
 
-        // Espera até 5 segundos e não repete o pedido (evita criar a conta duas vezes)
-        pedido.setRetryPolicy(new DefaultRetryPolicy(5000, 0, 1f));
-
-        // Envia o pedido
-        Volley.newRequestQueue(this).add(pedido);
+        SingletonAnimais.getInstance(this).postAPI(this, "register.php", dados, (sucesso, json) -> {
+            if (sucesso) contaCriada(nome, email);
+            else binding.btnRegistar.setEnabled(true);
+        });
     }
 
     // a conta foi criada, entra na app
     private void contaCriada(String nome, String email) {
         Toast.makeText(this, "Conta criada com sucesso", Toast.LENGTH_SHORT).show();
-
         Sessao.nome = nome;
         getSharedPreferences("app", MODE_PRIVATE)
                 .edit()
                 .putString("EMAIL", email)
                 .putString("NOME", nome)
                 .apply();
-
         startActivity(new Intent(this, MainActivity.class));
         finish();
     }
 
-    // mostra o erro e volta a ativar o botão
-    private void mostrarErro(String mensagem) {
-        binding.btnRegistar.setEnabled(true);
-        Toast.makeText(this, mensagem, Toast.LENGTH_LONG).show();
-    }
-
     public boolean isNomeValido(String nome) {
-        if (nome == null)
-            return false;
-        return nome.length() > 1;
+        return nome != null && nome.length() > 1;
     }
 
     public boolean isEmailValido(String email) {
-        if (email == null)
-            return false;
-        return Patterns.EMAIL_ADDRESS.matcher(email).matches();
+        return email != null && Patterns.EMAIL_ADDRESS.matcher(email).matches();
     }
 
     public boolean isPasswordValido(String pass) {
-        if (pass == null)
-            return false;
-        return pass.length() > 4;
+        return pass != null && pass.length() > 4;
     }
 
     public void onClickEntrar(View view) {

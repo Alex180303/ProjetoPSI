@@ -13,18 +13,17 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.app.adapters.ListaAnimaisAdaptador;
+import com.example.app.adaptadores.ListaAnimaisAdaptador;
+import com.example.app.listeners.AnimaisListener;
 import com.example.app.modelo.Animal;
 import com.example.app.modelo.SingletonAnimais;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
-
-// FavoritosActivity.java
-// Lê os ids dos favoritos (SharedPreferences), pede esses animais
-// ao Singleton (animais.php?ids=...) e mostra-os num RecyclerView.
-public class FavoritosActivity extends AppCompatActivity {
+// Lê os ids dos favoritos (SharedPreferences) e pede esses animais ao Singleton
+public class FavoritosActivity extends AppCompatActivity implements AnimaisListener {
 
     private ArrayList<Animal> animais = new ArrayList<>();
     private ListaAnimaisAdaptador adaptador;
@@ -39,6 +38,8 @@ public class FavoritosActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        BottomNavigationView nav = findViewById(R.id.bottom_navigation);
+        Navegacao.configurar(this, nav, R.id.nav_prefile, false);
 
         RecyclerView recyclerView = findViewById(R.id.recyclerViewFavoritos);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
@@ -49,11 +50,6 @@ public class FavoritosActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        SingletonAnimais.getInstance(this).setAnimaisListener(lista -> {
-            animais.clear();
-            animais.addAll(lista);
-            adaptador.notifyDataSetChanged();
-        });
         carregarFavoritos(); // também atualiza a lista se desmarcaste algum favorito
     }
 
@@ -69,6 +65,13 @@ public class FavoritosActivity extends AppCompatActivity {
             return;
         }
 
-        SingletonAnimais.getInstance(this).getAnimaisAPI(this, "ids=" + TextUtils.join(",", favoritos));
+        SingletonAnimais.getInstance(this).getAnimaisAPI(this, "ids=" + TextUtils.join(",", favoritos), this);
+    }
+
+    @Override
+    public void onRefreshListaAnimais(ArrayList<Animal> lista) {
+        animais.clear();
+        animais.addAll(lista);
+        adaptador.notifyDataSetChanged();
     }
 }

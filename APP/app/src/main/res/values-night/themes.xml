@@ -4,5 +4,9 @@
         <!-- Personalize aqui o seu tema escuro. -->
         <item name="colorPrimary">@color/azul</item>
         <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+
+<!--        <style name="Theme.App.WithActionBar" parent="Theme.Material3.DayNight">-->
+<!--            <item name="colorPrimary">@color/azul</item>-->
+<!--        </style>-->
     </style>
 </resources>

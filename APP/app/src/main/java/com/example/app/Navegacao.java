@@ -21,24 +21,18 @@ public class Navegacao {
             int id = item.getItemId();
             if (ignorarAtual && id == itemAtual) return true;
 
-            Class<?> destino = null;
-            if (id == R.id.nav_main) {
-                destino = MainActivity.class;
-            } else if (id == R.id.nav_associacoes) {
-                destino = AssociacoesActivity.class;
-            } else if (id == R.id.nav_publicar) {
+            Class<?> destino = MainActivity.class; // Início, Associações e Pedidos
+            if (id == R.id.nav_publicar) {
                 destino = PublicarActivity.class;
-            } else if (id == R.id.nav_meusPedidos) {
-                destino = PedidosActivity.class;
             } else if (id == R.id.nav_prefile) {
                 destino = PerfilActivity.class;
             }
 
-            if (destino != null) {
-                activity.startActivity(new Intent(activity, destino));
-                activity.overridePendingTransition(0, 0);
-                activity.finish();
-            }
+            Intent intent = new Intent(activity, destino);
+            intent.putExtra(MainActivity.SEPARADOR, id);
+            activity.startActivity(intent);
+            activity.overridePendingTransition(0, 0);
+            activity.finish();
             return true;
         });
     }

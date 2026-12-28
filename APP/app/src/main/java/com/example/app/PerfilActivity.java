@@ -36,11 +36,10 @@ public class PerfilActivity extends AppCompatActivity {
         });
 
         binding.itemDescontos.setOnClickListener(v ->
-                startActivity(new Intent(PerfilActivity.this, DescontosActivity.class)));
+                startActivity(new Intent(this, DescontosActivity.class)));
 
         binding.itemNotificacoes.setOnClickListener(v ->
-                startActivity(new Intent(PerfilActivity.this, NotificacaoActivity.class)));
-
+                startActivity(new Intent(this, NotificacaoActivity.class)));
 
         Navegacao.configurar(this, binding.bottomNavigation, R.id.nav_prefile);
 
@@ -55,7 +54,7 @@ public class PerfilActivity extends AppCompatActivity {
             binding.tilEmail.getEditText().setText(email);
         }
 
-        // Nome:
+        // Nome
         String nome = getSharedPreferences("app", MODE_PRIVATE).getString("NOME", "");
         if (binding.tilNome.getEditText() != null) {
             binding.tilNome.getEditText().setText(nome);
@@ -73,6 +72,7 @@ public class PerfilActivity extends AppCompatActivity {
     public void onClickFavoritos(View view) {
         startActivity(new Intent(this, FavoritosActivity.class));
     }
+
     public void onClickGuardar(View view) {
         binding.tilNome.setError(null);
 
@@ -83,12 +83,11 @@ public class PerfilActivity extends AppCompatActivity {
         }
         String email = getSharedPreferences("app", MODE_PRIVATE).getString("EMAIL", "");
 
-        SingletonAnimais.getInstance(this).setPerfilListener(() -> {
+        SingletonAnimais.getInstance(this).guardarNomeAPI(this, email, nome, () -> {
             Sessao.nome = nome;
             getSharedPreferences("app", MODE_PRIVATE).edit().putString("NOME", nome).apply();
             binding.txtNomePerfil.setText(nome);
         });
-        SingletonAnimais.getInstance(this).guardarNomeAPI(this, email, nome);
     }
 
     public void onClickAlterarPassword(View view) {

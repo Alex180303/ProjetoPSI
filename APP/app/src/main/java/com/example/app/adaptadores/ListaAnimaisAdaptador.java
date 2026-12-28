@@ -1,4 +1,4 @@
-package com.example.app.adapters;
+package com.example.app.adaptadores;
 
 import android.content.Context;
 import android.content.Intent;

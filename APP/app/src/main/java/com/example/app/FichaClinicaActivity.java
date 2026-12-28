@@ -3,7 +3,6 @@ package com.example.app;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -11,18 +10,12 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.android.volley.Request;
-import com.android.volley.toolbox.JsonObjectRequest;
-import com.android.volley.toolbox.Volley;
-
-import org.json.JSONException;
-
-// FichaClinicaActivity.java
-// Recebe o id do animal, pede a ficha à API (ficha_clinica.php) e preenche o ecrã.
+import com.example.app.modelo.SingletonAnimais;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 public class FichaClinicaActivity extends AppCompatActivity {
 
     public static final String ID = "com.example.app.ANIMAL_ID";
-    private static final String URL_FICHA = "http://10.0.2.2/projetoPSI/APP/petpanion_api/ficha_clinica.php?animal_id=";
+
     private TextView txtNome, txtRacaIdade, txtHistorico;
     private Button btnVacinacao, btnDesparasitacao, btnEsterilizacao;
 
@@ -36,6 +29,8 @@ public class FichaClinicaActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        BottomNavigationView nav = findViewById(R.id.bottom_navigation);
+        Navegacao.configurar(this, nav, R.id.nav_main, false);
 
         txtNome = findViewById(R.id.txt_nome_animal);
         txtRacaIdade = findViewById(R.id.txt_raca_idade);
@@ -44,26 +39,17 @@ public class FichaClinicaActivity extends AppCompatActivity {
         btnDesparasitacao = findViewById(R.id.btn_desparasitacao);
         btnEsterilizacao = findViewById(R.id.btn_esterilizacao);
 
-        int animalId = getIntent().getIntExtra(ID, -1);
-        carregarFicha(animalId);
+        carregarFicha(getIntent().getIntExtra(ID, -1));
     }
 
     private void carregarFicha(int id) {
-        JsonObjectRequest pedido = new JsonObjectRequest(Request.Method.GET, URL_FICHA + id, null,
-                resposta -> {
-                    try {
-                        txtNome.setText(resposta.getString("nome"));
-                        txtRacaIdade.setText(resposta.getString("raca") + " • " + resposta.getString("idade"));
-                        btnVacinacao.setText(resposta.getString("vacinacao"));
-                        btnDesparasitacao.setText(resposta.getString("desparasitacao"));
-                        btnEsterilizacao.setText(resposta.getString("esterilizacao"));
-                        txtHistorico.setText(resposta.getString("historico_medico"));
-                    } catch (JSONException e) {
-                        Toast.makeText(this, "Resposta inválida do servidor", Toast.LENGTH_LONG).show();
-                    }
-                },
-                erro -> Toast.makeText(this, "Erro: " + erro.toString(), Toast.LENGTH_LONG).show());
-
-        Volley.newRequestQueue(this).add(pedido);
+        SingletonAnimais.getInstance(this).getDadosAPI(this, "ficha_clinica.php?animal_id=" + id, dados -> {
+            txtNome.setText(dados.optString("nome"));
+            txtRacaIdade.setText(dados.optString("raca") + " • " + dados.optString("idade"));
+            btnVacinacao.setText(dados.optString("vacinacao"));
+            btnDesparasitacao.setText(dados.optString("desparasitacao"));
+            btnEsterilizacao.setText(dados.optString("esterilizacao"));
+            txtHistorico.setText(dados.optString("historico_medico"));
+        });
     }
 }
