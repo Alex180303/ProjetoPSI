@@ -29,6 +29,10 @@ public class ListaAnimaisAdaptador extends RecyclerView.Adapter<ListaAnimaisAdap
     private final ArrayList<Animal> animais;
     private final OnAnimalClickListener listener;
     public static final String FAVORITOS = "FAVORITOS";
+    // cada email tem a sua lista de favoritos
+    public static String chaveFavoritos(SharedPreferences prefs) {
+        return FAVORITOS + "_" + prefs.getString("EMAIL", "");
+    }
 
     public ListaAnimaisAdaptador(ArrayList<Animal> animais, OnAnimalClickListener listener) {
         this.animais = animais;
@@ -57,11 +61,11 @@ public class ListaAnimaisAdaptador extends RecyclerView.Adapter<ListaAnimaisAdap
 
         // desenha o coração conforme o animal já é favorito ou não
         atualizarCoracao(holder.binding.btnFavorito,
-                prefs.getStringSet(FAVORITOS, new HashSet<>()).contains(idTexto));
+                prefs.getStringSet(chaveFavoritos(prefs), new HashSet<>()).contains(idTexto));
 
         holder.binding.btnFavorito.setOnClickListener(v -> {
             // copia o conjunto, porque o original não pode ser alterado diretamente
-            Set<String> favoritos = new HashSet<>(prefs.getStringSet(FAVORITOS, new HashSet<>()));
+            Set<String> favoritos = new HashSet<>(prefs.getStringSet(chaveFavoritos(prefs), new HashSet<>()));
             boolean agoraFavorito;
             if (favoritos.contains(idTexto)) {
                 favoritos.remove(idTexto);
@@ -70,7 +74,7 @@ public class ListaAnimaisAdaptador extends RecyclerView.Adapter<ListaAnimaisAdap
                 favoritos.add(idTexto);
                 agoraFavorito = true;
             }
-            prefs.edit().putStringSet(FAVORITOS, favoritos).apply();
+            prefs.edit().putStringSet(chaveFavoritos(prefs), favoritos).apply();
             atualizarCoracao(holder.binding.btnFavorito, agoraFavorito);
         });
     }

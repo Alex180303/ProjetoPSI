@@ -91,7 +91,7 @@ public class SignupActivity extends AppCompatActivity {
         dados.put("email", email);
         dados.put("password", password);
 
-        SingletonAnimais.getInstance(this).postAPI(this, "register.php", dados, (sucesso, json) -> {
+        SingletonAnimais.getInstance(this).postAPI(this, "app/registo", dados, (sucesso, json) -> {
             if (sucesso) contaCriada(nome, email);
             else binding.btnRegistar.setEnabled(true);
         });

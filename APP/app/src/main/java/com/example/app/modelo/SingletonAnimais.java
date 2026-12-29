@@ -28,7 +28,6 @@ import java.util.Map;
 import java.util.ArrayList;
 public class SingletonAnimais {
 
-    public static final String BASE_URL = "http://10.0.2.2/projetoPSI/APP/petpanion_api/";
     public static final String API_URL = "http://10.0.2.2/ProjetoPSI/platAnimais/backend/web/api/";
     private static SingletonAnimais INSTANCE = null;
     private static RequestQueue volleyQueue = null;
@@ -44,6 +43,13 @@ public class SingletonAnimais {
             volleyQueue = Volley.newRequestQueue(context.getApplicationContext());
         }
         return INSTANCE;
+    }
+
+    private Map<String, String> authHeaders(Context context) {
+        Map<String, String> headers = new HashMap<>();
+        String token = context.getSharedPreferences("app", Context.MODE_PRIVATE).getString("TOKEN", "");
+        if (!token.isEmpty()) headers.put("Authorization", "Bearer " + token);
+        return headers;
     }
 
     public void loginAPI(String email, String password, Context context, LoginListener listener) {
@@ -108,7 +114,7 @@ public class SingletonAnimais {
         volleyQueue.add(req);
     }
     public void guardarNomeAPI(Context context, String email, String nome, PerfilListener listener) {
-        StringRequest pedido = new StringRequest(Request.Method.POST, BASE_URL + "perfil.php",
+        StringRequest pedido = new StringRequest(Request.Method.POST, API_URL + "app/perfil",
                 resposta -> {
                     try {
                         JSONObject json = new JSONObject(resposta);
@@ -121,6 +127,10 @@ public class SingletonAnimais {
                     }
                 },
                 erro -> Toast.makeText(context, "Não foi possível ligar ao servidor", Toast.LENGTH_SHORT).show()) {
+            @Override
+            public Map<String, String> getHeaders() {
+                return authHeaders(context);
+            }
             @Override
             protected Map<String, String> getParams() {
                 Map<String, String> dados = new HashMap<>();
@@ -140,8 +150,7 @@ public class SingletonAnimais {
             return;
         }
         // o login traz o endereço completo (Yii); os restantes usam os .php antigos
-        String url = ficheiro.startsWith("http") ? ficheiro : BASE_URL + ficheiro;
-
+        String url = API_URL + ficheiro;
         StringRequest req = new StringRequest(Request.Method.POST, url,
                 response -> {
                     try {
@@ -163,6 +172,10 @@ public class SingletonAnimais {
                     listener.onResposta(false, null);
                 }) {
             @Override
+            public Map<String, String> getHeaders() {
+                return authHeaders(context);
+            }
+            @Override
             protected Map<String, String> getParams() {
                 return dados;
             }
@@ -173,7 +186,7 @@ public class SingletonAnimais {
 
     // filtros, anúncio e ficha clínica
     public void getDadosAPI(Context context, String caminho, DadosListener listener) {
-        JsonObjectRequest req = new JsonObjectRequest(Request.Method.GET, BASE_URL + caminho, null,
+        JsonObjectRequest req = new JsonObjectRequest(Request.Method.GET, API_URL + caminho, null,
                 response -> listener.onRefreshDados(response),
                 error -> Toast.makeText(context, "Não foi possível ligar ao servidor", Toast.LENGTH_SHORT).show());
         volleyQueue.add(req);

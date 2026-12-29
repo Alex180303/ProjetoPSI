@@ -61,7 +61,7 @@ public class PedirAdocaoActivity extends AppCompatActivity {
         dados.put("email", getSharedPreferences("app", MODE_PRIVATE).getString("EMAIL", ""));
         dados.put("animal_id", String.valueOf(animalId));
 
-        SingletonAnimais.getInstance(this).postAPI(this, "adocao.php", dados, (sucesso, json) -> {
+        SingletonAnimais.getInstance(this).postAPI(this, "app/adocao", dados, (sucesso, json) -> {
             if (!sucesso) {
                 view.setEnabled(true);
                 return;

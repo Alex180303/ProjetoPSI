@@ -58,7 +58,7 @@ public class FavoritosActivity extends AppCompatActivity
 
     private void carregarFavoritos() {
         SharedPreferences prefs = getSharedPreferences("app", MODE_PRIVATE);
-        Set<String> favoritos = prefs.getStringSet(ListaAnimaisAdaptador.FAVORITOS, new HashSet<>());
+        Set<String> favoritos = prefs.getStringSet(ListaAnimaisAdaptador.chaveFavoritos(prefs), new HashSet<>());
 
         // sem favoritos não se faz o pedido (senão a API devolvia todos os animais)
         if (favoritos.isEmpty()) {

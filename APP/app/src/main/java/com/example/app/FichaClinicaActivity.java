@@ -35,7 +35,7 @@ public class FichaClinicaActivity extends AppCompatActivity {
     }
 
     private void carregarFicha(int id) {
-        SingletonAnimais.getInstance(this).getDadosAPI(this, "ficha_clinica.php?animal_id=" + id, dados -> {
+        SingletonAnimais.getInstance(this).getDadosAPI(this, "app/ficha?animal_id=" + id, dados -> {
             binding.txtNomeAnimal.setText(dados.optString("nome"));
             binding.txtRacaIdade.setText(dados.optString("raca") + " • " + dados.optString("idade"));
             binding.btnVacinacao.setText(dados.optString("vacinacao"));

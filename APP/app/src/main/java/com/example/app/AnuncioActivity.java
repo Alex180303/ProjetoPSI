@@ -57,7 +57,7 @@ public class AnuncioActivity extends AppCompatActivity {
     }
 
     private void carregarAnimal(int id) {
-        SingletonAnimais.getInstance(this).getDadosAPI(this, "animal.php?id=" + id, dados -> {
+        SingletonAnimais.getInstance(this).getDadosAPI(this, "app/animal?id=" + id, dados -> {
             String raca = dados.optString("raca", "Raça desconhecida");
             String idade = dados.optString("idade", "");
             binding.txtTitulo.setText(dados.optString("nome", "Sem nome"));

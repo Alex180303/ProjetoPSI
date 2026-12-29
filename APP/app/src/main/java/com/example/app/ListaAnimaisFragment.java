@@ -83,7 +83,7 @@ public class ListaAnimaisFragment extends Fragment
     }
 
     private void carregarFiltros() {
-        SingletonAnimais.getInstance(requireContext()).getDadosAPI(requireContext(), "filtros.php", dados -> {
+        SingletonAnimais.getInstance(requireContext()).getDadosAPI(requireContext(), "app/filtros", dados -> {
             if (binding == null) return; // o utilizador já mudou de ecrã
             try {
                 preencher(binding.especieSpinner, "Espécie", dados.getJSONArray("especies"));
