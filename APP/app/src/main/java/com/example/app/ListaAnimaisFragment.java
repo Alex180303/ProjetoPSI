@@ -1,5 +1,6 @@
 package com.example.app;
 
+import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -24,7 +25,8 @@ import org.json.JSONException;
 
 import java.util.ArrayList;
 
-public class ListaAnimaisFragment extends Fragment implements AnimaisListener {
+public class ListaAnimaisFragment extends Fragment
+        implements AnimaisListener, ListaAnimaisAdaptador.OnAnimalClickListener {
 
     private FragmentListaAnimaisBinding binding;
     private ListaAnimaisAdaptador adaptador;
@@ -33,9 +35,10 @@ public class ListaAnimaisFragment extends Fragment implements AnimaisListener {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = FragmentListaAnimaisBinding.inflate(inflater, container, false);
-
         binding.recyclerViewAnimais.setLayoutManager(new LinearLayoutManager(requireContext()));
-        adaptador = new ListaAnimaisAdaptador(animais);
+        animais.clear();
+        animais.addAll(SingletonAnimais.getInstance(requireContext()).getAnimais());
+        adaptador = new ListaAnimaisAdaptador(animais, this);
         binding.recyclerViewAnimais.setAdapter(adaptador);
 
         carregarFiltros();
@@ -47,6 +50,13 @@ public class ListaAnimaisFragment extends Fragment implements AnimaisListener {
     public void onDestroyView() {
         super.onDestroyView();
         binding = null;
+    }
+
+    @Override
+    public void onAnimalClick(Animal animal) {
+        Intent intent = new Intent(requireContext(), AnuncioActivity.class);
+        intent.putExtra(AnuncioActivity.ID, animal.getId());
+        startActivity(intent);
     }
 
     private void carregarAnimais() {
@@ -74,7 +84,7 @@ public class ListaAnimaisFragment extends Fragment implements AnimaisListener {
 
     private void carregarFiltros() {
         SingletonAnimais.getInstance(requireContext()).getDadosAPI(requireContext(), "filtros.php", dados -> {
-            if (binding == null) return; // o utilizador já mudou de separador
+            if (binding == null) return; // o utilizador já mudou de ecrã
             try {
                 preencher(binding.especieSpinner, "Espécie", dados.getJSONArray("especies"));
                 preencher(binding.porteSpinner, "Porte", dados.getJSONArray("portes"));
@@ -87,10 +97,13 @@ public class ListaAnimaisFragment extends Fragment implements AnimaisListener {
         });
     }
 
+    // a primeira opção é o título (serve de "sem filtro")
     private void preencher(Spinner spinner, String titulo, JSONArray opcoes) throws JSONException {
         ArrayList<String> lista = new ArrayList<>();
         lista.add(titulo);
-        for (int i = 0; i < opcoes.length(); i++) lista.add(opcoes.getString(i));
+        for (int i = 0; i < opcoes.length(); i++) {
+            lista.add(opcoes.getString(i));
+        }
         spinner.setAdapter(new ArrayAdapter<>(requireContext(), android.R.layout.simple_spinner_dropdown_item, lista));
 
         spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {

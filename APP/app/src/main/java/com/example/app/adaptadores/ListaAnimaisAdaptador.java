@@ -1,18 +1,15 @@
 package com.example.app.adaptadores;
 
 import android.content.Context;
-import android.content.Intent;
 import android.content.SharedPreferences;
 import android.view.LayoutInflater;
-import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
-import android.widget.TextView;
 
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.app.AnuncioActivity;
 import com.example.app.R;
+import com.example.app.databinding.ActivityAnimalBinding;
 import com.example.app.modelo.Animal;
 
 import java.util.ArrayList;
@@ -24,18 +21,25 @@ import java.util.Set;
 // trata do clique (abre o anúncio) e do coração (favoritos).
 public class ListaAnimaisAdaptador extends RecyclerView.Adapter<ListaAnimaisAdaptador.ViewHolder> {
 
-    private ArrayList<Animal> animais;
+    // o adaptador só avisa do clique; quem decide o que fazer é o fragmento
+    public interface OnAnimalClickListener {
+        void onAnimalClick(Animal animal);
+    }
+
+    private final ArrayList<Animal> animais;
+    private final OnAnimalClickListener listener;
     public static final String FAVORITOS = "FAVORITOS";
 
-    public ListaAnimaisAdaptador(ArrayList<Animal> animais) {
+    public ListaAnimaisAdaptador(ArrayList<Animal> animais, OnAnimalClickListener listener) {
         this.animais = animais;
+        this.listener = listener;
     }
 
     @Override
     public ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.activity_animal, parent, false);
-        return new ViewHolder(view);
+        ActivityAnimalBinding binding = ActivityAnimalBinding.inflate(
+                LayoutInflater.from(parent.getContext()), parent, false);
+        return new ViewHolder(binding);
     }
 
     @Override
@@ -43,12 +47,8 @@ public class ListaAnimaisAdaptador extends RecyclerView.Adapter<ListaAnimaisAdap
         Animal animal = animais.get(position);
         holder.update(animal);
 
-        // clique no cartão: abre o anúncio
-        holder.itemView.setOnClickListener(v -> {
-            Intent intent = new Intent(v.getContext(), AnuncioActivity.class);
-            intent.putExtra(AnuncioActivity.ID, animal.getId());
-            v.getContext().startActivity(intent);
-        });
+        // clique no cartão
+        holder.itemView.setOnClickListener(v -> listener.onAnimalClick(animal));
 
         // favoritos
         SharedPreferences prefs = holder.itemView.getContext()
@@ -56,10 +56,10 @@ public class ListaAnimaisAdaptador extends RecyclerView.Adapter<ListaAnimaisAdap
         String idTexto = String.valueOf(animal.getId());
 
         // desenha o coração conforme o animal já é favorito ou não
-        atualizarCoracao(holder.btnFavorito,
+        atualizarCoracao(holder.binding.btnFavorito,
                 prefs.getStringSet(FAVORITOS, new HashSet<>()).contains(idTexto));
 
-        holder.btnFavorito.setOnClickListener(v -> {
+        holder.binding.btnFavorito.setOnClickListener(v -> {
             // copia o conjunto, porque o original não pode ser alterado diretamente
             Set<String> favoritos = new HashSet<>(prefs.getStringSet(FAVORITOS, new HashSet<>()));
             boolean agoraFavorito;
@@ -71,7 +71,7 @@ public class ListaAnimaisAdaptador extends RecyclerView.Adapter<ListaAnimaisAdap
                 agoraFavorito = true;
             }
             prefs.edit().putStringSet(FAVORITOS, favoritos).apply();
-            atualizarCoracao(holder.btnFavorito, agoraFavorito);
+            atualizarCoracao(holder.binding.btnFavorito, agoraFavorito);
         });
     }
 
@@ -85,21 +85,18 @@ public class ListaAnimaisAdaptador extends RecyclerView.Adapter<ListaAnimaisAdap
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
-        private TextView txtTitulo, txtRaca, txtLocalizacao;
-        public ImageButton btnFavorito;
 
-        public ViewHolder(View itemView) {
-            super(itemView);
-            txtTitulo = itemView.findViewById(R.id.txt_titulo);
-            txtRaca = itemView.findViewById(R.id.txt_raca);
-            txtLocalizacao = itemView.findViewById(R.id.txt_localizacao);
-            btnFavorito = itemView.findViewById(R.id.btn_favorito);
+        private final ActivityAnimalBinding binding;
+
+        public ViewHolder(ActivityAnimalBinding binding) {
+            super(binding.getRoot());
+            this.binding = binding;
         }
 
         public void update(Animal animal) {
-            txtTitulo.setText(animal.getNome());
-            txtRaca.setText(animal.getRaca() + " • " + animal.getIdade());
-            txtLocalizacao.setText(animal.getLocalizacao());
+            binding.txtTitulo.setText(animal.getNome());
+            binding.txtRaca.setText(animal.getRaca() + " • " + animal.getIdade());
+            binding.txtLocalizacao.setText(animal.getLocalizacao());
         }
     }
 }

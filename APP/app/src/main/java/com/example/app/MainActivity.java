@@ -38,17 +38,8 @@ public class MainActivity extends AppCompatActivity {
 
         binding.bottomNavigation.setOnItemReselectedListener(item -> { });
         binding.bottomNavigation.setOnItemSelectedListener(item -> {
-            int id = item.getItemId();
-            Fragment fragmento = criarFragmento(id);
-            if (fragmento != null) {
-                carregarFragmento(fragmento);
-                binding.toolbar.setTitle(item.getTitle());
-            } else {
-                // Publicar e Perfil ainda são Activities
-                Class<?> destino = id == R.id.nav_publicar ? PublicarActivity.class : PerfilActivity.class;
-                startActivity(new Intent(this, destino));
-                finish();
-            }
+            carregarFragmento(criarFragmento(item.getItemId()));
+            binding.toolbar.setTitle(item.getTitle());
             return true;
         });
     }
@@ -60,11 +51,21 @@ public class MainActivity extends AppCompatActivity {
         binding.toolbar.setTitle(binding.bottomNavigation.getMenu().findItem(id).getTitle());
     }
 
+    // chamado quando a MainActivity já existe e é aberta outra vez
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        if (intent.hasExtra(SEPARADOR)) {
+            binding.bottomNavigation.setSelectedItemId(intent.getIntExtra(SEPARADOR, R.id.nav_main));
+        }
+    }
+
     private Fragment criarFragmento(int id) {
-        if (id == R.id.nav_main) return new ListaAnimaisFragment();
         if (id == R.id.nav_associacoes) return new AssociacoesFragment();
+        if (id == R.id.nav_publicar) return new PublicarFragment();
         if (id == R.id.nav_meusPedidos) return new PedidosFragment();
-        return null;
+        if (id == R.id.nav_prefile) return new PerfilFragment();
+        return new ListaAnimaisFragment();
     }
 
     private void carregarFragmento(Fragment fragment) {

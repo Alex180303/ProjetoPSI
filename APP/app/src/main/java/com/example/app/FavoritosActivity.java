@@ -1,5 +1,6 @@
 package com.example.app;
 
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -11,40 +12,42 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.app.adaptadores.ListaAnimaisAdaptador;
+import com.example.app.databinding.ActivityFavoritosBinding;
 import com.example.app.listeners.AnimaisListener;
 import com.example.app.modelo.Animal;
 import com.example.app.modelo.SingletonAnimais;
-import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
-// Lê os ids dos favoritos (SharedPreferences) e pede esses animais ao Singleton
-public class FavoritosActivity extends AppCompatActivity implements AnimaisListener {
 
-    private ArrayList<Animal> animais = new ArrayList<>();
+// Lê os ids dos favoritos (SharedPreferences) e pede esses animais ao Singleton
+public class FavoritosActivity extends AppCompatActivity
+        implements AnimaisListener, ListaAnimaisAdaptador.OnAnimalClickListener {
+
+    private ActivityFavoritosBinding binding;
+    private final ArrayList<Animal> animais = new ArrayList<>();
     private ListaAnimaisAdaptador adaptador;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_favoritos);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+        binding = ActivityFavoritosBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.main, (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-        BottomNavigationView nav = findViewById(R.id.bottom_navigation);
-        Navegacao.configurar(this, nav, R.id.nav_prefile, false);
+        Navegacao.configurar(this, binding.bottomNavigation, R.id.nav_prefile, false);
 
-        RecyclerView recyclerView = findViewById(R.id.recyclerViewFavoritos);
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        adaptador = new ListaAnimaisAdaptador(animais);
-        recyclerView.setAdapter(adaptador);
+        binding.recyclerViewFavoritos.setLayoutManager(new LinearLayoutManager(this));
+        adaptador = new ListaAnimaisAdaptador(animais, this);
+        binding.recyclerViewFavoritos.setAdapter(adaptador);
     }
 
     @Override
@@ -73,5 +76,12 @@ public class FavoritosActivity extends AppCompatActivity implements AnimaisListe
         animais.clear();
         animais.addAll(lista);
         adaptador.notifyDataSetChanged();
+    }
+
+    @Override
+    public void onAnimalClick(Animal animal) {
+        Intent intent = new Intent(this, AnuncioActivity.class);
+        intent.putExtra(AnuncioActivity.ID, animal.getId());
+        startActivity(intent);
     }
 }

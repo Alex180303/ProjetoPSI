@@ -60,6 +60,7 @@ return [
                         'POST vazio' => 'postanimalvazio',              // Adicionar animais (api/animais)
                         'DELETE {nomeanimal}' => 'delpornome',          // Apagar por nome
                         'PUT {nomeanimal}' => 'putidadepornome',        // Atualizar idade por nome
+
                     ],
                     'tokens' => [
                         '{id}' => '<id:\\d+>',

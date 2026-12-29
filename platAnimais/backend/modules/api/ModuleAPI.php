@@ -2,6 +2,7 @@
 
 namespace backend\modules\api;
 
+use Yii;
 /**
  * Classe de definicao do modulo da API
  */

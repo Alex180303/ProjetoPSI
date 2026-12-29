@@ -15,7 +15,6 @@
 
         public $modelClass = 'common\models\Animal';
 
-
         public function actions()
         {
             $actions = parent::actions();

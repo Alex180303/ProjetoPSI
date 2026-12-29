@@ -100,13 +100,7 @@ public class SignupActivity extends AppCompatActivity {
     // a conta foi criada, entra na app
     private void contaCriada(String nome, String email) {
         Toast.makeText(this, "Conta criada com sucesso", Toast.LENGTH_SHORT).show();
-        Sessao.nome = nome;
-        getSharedPreferences("app", MODE_PRIVATE)
-                .edit()
-                .putString("EMAIL", email)
-                .putString("NOME", nome)
-                .apply();
-        startActivity(new Intent(this, MainActivity.class));
+        startActivity(new Intent(this, LoginActivity.class));
         finish();
     }
 

@@ -21,14 +21,8 @@ public class Navegacao {
             int id = item.getItemId();
             if (ignorarAtual && id == itemAtual) return true;
 
-            Class<?> destino = MainActivity.class; // Início, Associações e Pedidos
-            if (id == R.id.nav_publicar) {
-                destino = PublicarActivity.class;
-            } else if (id == R.id.nav_prefile) {
-                destino = PerfilActivity.class;
-            }
-
-            Intent intent = new Intent(activity, destino);
+            // todos os separadores são fragmentos da MainActivity
+            Intent intent = new Intent(activity, MainActivity.class);
             intent.putExtra(MainActivity.SEPARADOR, id);
             activity.startActivity(intent);
             activity.overridePendingTransition(0, 0);

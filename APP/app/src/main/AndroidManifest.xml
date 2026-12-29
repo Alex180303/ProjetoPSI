@@ -27,7 +27,8 @@
         </activity>
         <activity
             android:name=".MainActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:launchMode="singleTop"/>
         <activity
             android:name=".AnuncioActivity"
             android:exported="false"
@@ -41,38 +42,26 @@
         <activity
             android:name=".FichaClinicaActivity"
             android:exported="false"
-            android:parentActivityName=".PerfilActivity"
+            android:parentActivityName=".MainActivity"
             android:theme="@style/Theme.App.WithActionBar" />
-        <activity
-            android:name=".PerfilActivity"
-            android:exported="false" />
-        <activity
-            android:name=".PublicarActivity"
-            android:exported="false" />
         <activity
             android:name=".NotificacaoActivity"
             android:exported="false"
-            android:parentActivityName=".PerfilActivity"
+            android:parentActivityName=".MainActivity"
             android:theme="@style/Theme.App.WithActionBar"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".DescontosActivity"
             android:exported="false"
-            android:parentActivityName=".PerfilActivity"
+            android:parentActivityName=".MainActivity"
             android:theme="@style/Theme.App.WithActionBar"
             android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".AssociacoesActivity"
-            android:exported="false" />
         <activity
             android:name=".PedirAdocaoActivity"
             android:exported="false"
-            android:parentActivityName=".PedidosActivity"
+            android:parentActivityName=".MainActivity"
             android:theme="@style/Theme.App.WithActionBar"
             android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".PedidosActivity"
-            android:exported="false" />
         <activity
             android:name=".SignupActivity"
             android:exported="false"
