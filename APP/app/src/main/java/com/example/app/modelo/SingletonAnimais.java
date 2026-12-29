@@ -12,10 +12,12 @@ import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
 import com.example.app.listeners.AnimaisListener;
 import com.example.app.listeners.DadosListener;
+import com.example.app.listeners.LoginListener;
 import com.example.app.listeners.PedidosListener;
 import com.example.app.listeners.PerfilListener;
 import com.example.app.listeners.RespostaListener;
 import com.example.app.utils.AnimalJsonParser;
+import com.example.app.utils.LoginJsonParser;
 import com.example.app.utils.PedidoJsonParser;
 
 import org.json.JSONException;
@@ -24,7 +26,6 @@ import org.json.JSONObject;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.ArrayList;
-
 public class SingletonAnimais {
 
     public static final String BASE_URL = "http://10.0.2.2/projetoPSI/APP/petpanion_api/";
@@ -45,6 +46,30 @@ public class SingletonAnimais {
         return INSTANCE;
     }
 
+    public void loginAPI(String email, String password, Context context, LoginListener listener) {
+        if (!PedidoJsonParser.isConnectionInternet(context)) {
+            Toast.makeText(context, "Não tem ligação", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        try {
+            JSONObject body = new JSONObject();
+            body.put("email", email);
+            body.put("password", password);
+
+            JsonObjectRequest req = new JsonObjectRequest(Request.Method.POST, API_URL + "auth/login", body,
+                    response -> {
+                        try {
+                            LoginJsonParser.parserJsonLogin(response, listener);
+                        } catch (JSONException e) { // sem token: o login falhou
+                            Toast.makeText(context, response.optString("message"), Toast.LENGTH_SHORT).show();
+                        }
+                    },
+                    error -> Toast.makeText(context, "Erro ao efetuar login", Toast.LENGTH_SHORT).show());
+            volleyQueue.add(req);
+        } catch (JSONException e) {
+            Toast.makeText(context, "Erro ao criar JSON", Toast.LENGTH_SHORT).show();
+        }
+    }
 
     // parametros: por exemplo "sexo=Fêmea&porte=Médio" ou "ids=5,8"
     public void getAnimaisAPI(Context context, String parametros, AnimaisListener listener) {

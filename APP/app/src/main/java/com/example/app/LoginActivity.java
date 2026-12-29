@@ -9,12 +9,13 @@ import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.app.databinding.ActivityLoginBinding;
+import com.example.app.listeners.LoginListener;
 import com.example.app.modelo.SingletonAnimais;
 
 import java.util.HashMap;
 import java.util.Map;
 
-public class LoginActivity extends AppCompatActivity {
+public class LoginActivity extends AppCompatActivity implements LoginListener{
 
     private ActivityLoginBinding binding;
 
@@ -50,21 +51,18 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
-        Map<String, String> dados = new HashMap<>();
-        dados.put("email", email);
-        dados.put("password", password);
-
-        SingletonAnimais.getInstance(this).postAPI(this, SingletonAnimais.API_URL + "auth/login", dados, (sucesso, json) -> {
-            if (!sucesso) return;
-            Sessao.nome = json.optString("nome");
-            getSharedPreferences("app", MODE_PRIVATE).edit()
-                    .putString("EMAIL", json.optString("email"))
-                    .putString("NOME", Sessao.nome)
-                    .putString("TOKEN", json.optString("token"))
-                    .apply();
-            startActivity(new Intent(this, MainActivity.class));
-            finish();
-        });
+        SingletonAnimais.getInstance(this).loginAPI(email, password, this, this);
+    }
+    @Override
+    public void onValidateLogin(String token, String nome, String email) {
+        Sessao.nome = nome;
+        getSharedPreferences("app", MODE_PRIVATE).edit()
+                .putString("TOKEN", token)
+                .putString("NOME", nome)
+                .putString("EMAIL", email)
+                .apply();
+        startActivity(new Intent(this, MainActivity.class));
+        finish();
     }
 
     public boolean isEmailValido(String email) {
