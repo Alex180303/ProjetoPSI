@@ -31,7 +31,7 @@ class FichaClinicaController extends ActiveController
     public function actionEsterilizacao()
     {
         $modelClass = new $this->modelClass;
-        $recs = $modelClass::find()->select(['vacinacao'])->all();
+        $recs = $modelClass::find()->select(['esterilizacao'])->all();
         return $recs;
     }
 
@@ -88,9 +88,12 @@ class FichaClinicaController extends ActiveController
         $behaviors['authenticator'] = [
             'class' => HttpBearerAuth::class,
         ];
-
-        return $behaviors;
+            $behaviors['access'] = [
+                'class' => \yii\filters\AccessControl::class,
+                'only' => ['create', 'update', 'delete', 'postfichaclinica',
+                    'putfichaclinica', 'deletefichaclinica'],
+                'rules' => [['allow' => true, 'roles' => ['admin']]],
+            ];
+            return $behaviors;
     }
-
-
 }

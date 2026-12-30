@@ -14,6 +14,21 @@
     {
 
         public $modelClass = 'common\models\Animal';
+        public function behaviors()
+        {
+            $behaviors = parent::behaviors();
+            // ações de consulta, abertas a todos
+            $publicas = ['index', 'view', 'count', 'nomes', 'especie', 'idade', 'cor',
+                'especiepornome', 'idadepornome'];
+
+            $behaviors['authenticator'] = ['class' => HttpBearerAuth::class, 'except' => $publicas];
+            $behaviors['access'] = [
+                'class' => AccessControl::class,
+                'except' => $publicas,
+                'rules' => [['allow' => true, 'roles' => ['admin']]],
+            ];
+            return $behaviors;
+        }
 
         public function actions()
         {
@@ -51,23 +66,20 @@
         public function actionIdade()
         {
             $animalModel = new $this->modelClass;
-            $recs = $animalModel::find()->select(['idade'])->all();
-            return $recs;
+            return $animalModel::find()->select(['idade'])->all();
         }
 
         public function actionCor()
         {
             $animalModel = new $this->modelClass;
-            $recs = $animalModel::find()->select(['cor'])->all();
-            return $recs;
+            return $animalModel::find()->select(['cor'])->all();
         }
 
 
         public function actionIdadepornome($nomeanimal)
         {
             $animalModel = new $this->modelClass;
-            $recs = $animalModel::find()->select(['idade'])->where(['nome' => $nomeanimal])->all();
-            return $recs;
+            return $animalModel::find()->select(['idade'])->where(['nome' => $nomeanimal])->all();
         }
 
         public function actionDelpornome($nomeanimal)
@@ -75,12 +87,6 @@
             $animais = Animal::find()->where(['nome' => $nomeanimal])->all();
             if ($animais === []) {
                 throw new NotFoundHttpException('Não existem animais com esse nome.');
-            }
-
-            foreach ($animais as $animal) {
-                if ($animal->temAdocoesAtivas()) {
-                    throw new ConflictHttpException('Não é possível eliminar: existem pedidos de adoção pendentes ou aprovados.');
-                }
             }
 
             foreach ($animais as $animal) {

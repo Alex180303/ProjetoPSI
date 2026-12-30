@@ -23,7 +23,7 @@ class PedidoController extends Controller
                 'adocao.id',
                 'animal' => 'animal.nome',
                 'data_submissao' => new Expression("DATE_FORMAT(adocao.data_submissao, '%d/%m/%Y')"),
-                'estado' => new Expression("CASE adocao.estado WHEN 0 THEN 'Pendente' WHEN 1 THEN 'Aceitado' WHEN 2 THEN 'Recusado' ELSE 'Desconhecido' END"),
+                'estado' => new Expression("CASE adocao.estado WHEN 1 THEN 'Pendente' WHEN 2 THEN 'Aprovado' WHEN 0 THEN 'Recusado' ELSE 'Desconhecido' END"),
             ])
             ->from('adocao')
             ->innerJoin('animal', 'adocao.animal_id = animal.id')

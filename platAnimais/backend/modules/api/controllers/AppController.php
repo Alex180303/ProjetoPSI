@@ -33,16 +33,20 @@ class AppController extends Controller
         if ((new Query())->from('user')->where(['or', ['email' => $email], ['username' => $username]])->exists()) {
             return $this->responder(false, 'Email ou username já existe');
         }
-        Yii::$app->db->createCommand()->insert('user', [
-            'username' => $username,
-            'nome' => $nome,
-            'email' => $email,
-            'password_hash' => Yii::$app->security->generatePasswordHash($password),
-            'auth_key' => Yii::$app->security->generateRandomString(),
-            'status' => 10,
-            'created_at' => time(),
-            'updated_at' => time(),
-        ])->execute();
+        $user = new \common\models\User();
+        $user->username = $username;
+        $user->nome = $nome;
+        $user->email = $email;
+        $user->setPassword($password);
+        $user->generateAuthKey();
+        $user->status = \common\models\User::STATUS_ACTIVE;
+
+        if (!$user->save()) {
+            return $this->responder(false, 'Não foi possível criar a conta');
+        }
+
+        $auth = Yii::$app->authManager;
+        $auth->assign($auth->getRole('adotante'), $user->id);
 
         return $this->responder(true, 'Conta criada');
     }
@@ -50,18 +54,29 @@ class AppController extends Controller
     // POST api/app/adocao
     public function actionAdocao()
     {
-        $animalId = (int) Yii::$app->request->post('animal_id', 0);
-        $pedido = ['animal_id' => $animalId, 'utilizador_id' => Yii::$app->user->id];
+        $animal = \common\models\Animal::findOne((int) Yii::$app->request->post('animal_id'));
+        $userId = (int) Yii::$app->user->id;
 
-        if ($animalId <= 0) {
-            return $this->responder(false, 'Dados em falta');
+        if ($animal === null) {
+            return $this->responder(false, 'Animal não encontrado');
         }
-        if ((new Query())->from('adocao')->where($pedido)->exists()) {
+        if ((int) $animal->utilizador_id === $userId) {
+            return $this->responder(false, 'Não podes candidatar-te ao teu próprio animal');
+        }
+        $adocoes = \common\models\Adocao::find()->where(['animal_id' => $animal->id]);
+        if ((clone $adocoes)->andWhere(['utilizador_id' => $userId])->exists()) {
             return $this->responder(false, 'Já fizeste um pedido para este animal');
         }
-        $pedido['data_submissao'] = new Expression('NOW()');
-        $pedido['estado'] = 0; // Pendente
-        Yii::$app->db->createCommand()->insert('adocao', $pedido)->execute();
+        if ($adocoes->andWhere(['estado' => \common\models\Adocao::ESTADO_APROVADO])->exists()) {
+            return $this->responder(false, 'Este animal já foi adotado');
+        }
+
+        $adocao = new \common\models\Adocao();
+        $adocao->animal_id = $animal->id;
+        $adocao->utilizador_id = $userId;
+        $adocao->estado = \common\models\Adocao::ESTADO_PENDENTE;
+        $adocao->data_submissao = new Expression('NOW()');
+        $adocao->save(false); // o afterSave trata da notificação
 
         return $this->responder(true, 'Pedido submetido');
     }
