@@ -13,13 +13,13 @@ use yii\web\NotFoundHttpException;
 
 class AdocaoController extends ActiveController
 {
-    public $modelClass = 'common\models\Adocao';
+    public $modelClass = 'common\models\Adocao'; //cria CRUD REST automaticamente
 
     public function behaviors()
     {
         $behaviors = parent::behaviors();
         $behaviors['authenticator'] = [
-            'class' => HttpBearerAuth::class,
+            'class' => HttpBearerAuth::class, //exige um token
         ];
         return $behaviors;
     }
