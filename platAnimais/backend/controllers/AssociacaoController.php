@@ -133,6 +133,9 @@ class AssociacaoController extends Controller
      */
     protected function findModel($id)
     {
+        if (($model = Associacao::findOne(['id' => $id])) !== null) {
+            return $model;
+        }
 
         throw new NotFoundHttpException('The requested page does not exist.');
     }

@@ -140,7 +140,7 @@ class Animal extends \yii\db\ActiveRecord
         return $this->hasOne(Associacao::class, ['id' => 'associacao_id']);
     }
 
-    public function getFotografias()
+    public function getFotografias() // 1 1/6. relaçao 1:N atraves de animal_id
     {
         return $this->hasMany(Fotografia::class, ['animal_id' => 'id']);
     }

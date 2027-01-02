@@ -23,4 +23,6 @@ class ModuleAPI extends \yii\base\Module
         \Yii::$app->user->enableSession = false;
     }
 
+
+
 }

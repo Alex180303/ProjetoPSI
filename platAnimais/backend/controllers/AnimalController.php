@@ -79,7 +79,7 @@ class AnimalController extends Controller
      * @return string
      * @throws NotFoundHttpException se o modelo não existir.
      */
-    public function actionView($id)
+    public function actionView($id) //1 3/6 action view e criaçao de registos
     {
         return $this->render('view', [
             'model' => $this->findModel($id),
@@ -93,7 +93,7 @@ class AnimalController extends Controller
      *
      * @return string|\yii\web\Response
      */
-    public function actionCreate()
+    public function actionCreate() //1 3/6 action view e criaçao de registos
     {
         $model = new Animal();
 

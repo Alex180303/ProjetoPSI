@@ -90,17 +90,18 @@
             }
 
             foreach ($animais as $animal) {
+                if ($animal->temAdocoesAtivas()) {
+                    throw new ConflictHttpException('O animal tem pedidos de adoção ativos.');
+                }
+
                 Adocao::deleteAll(['animal_id' => $animal->id, 'estado' => Adocao::ESTADO_RECUSADO]);
                 $animal->delete();
             }
-
-            Yii::$app->response->statusCode = 204;
-            return null;
         }
 
 
 
-        public function actionPutidadepornome($nomeanimal)
+        public function actionPutidadepornome($nomeanimal) //altera
         {
             // Lê o novo valor de idade enviado no pedido.
             $nova_idade = \Yii::$app->request->post('idade');
@@ -126,7 +127,7 @@
                 ->all();
         }
 
-        public function actionPostanimalvazio()
+        public function actionPostanimalvazio() //cria com um endereço proprio
         {
             $animalmodel = new $this->modelClass;
             $animalmodel->nome = 'Sem nome';

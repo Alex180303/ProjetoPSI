@@ -18,7 +18,7 @@ class Fotografia extends \yii\db\ActiveRecord
         return 'fotografia';
     }
 
-    public function rules()
+    public function rules() // 1 2/6 regras de validação do Detail
     {
         return [
             [['animal_id', 'caminho'], 'required'],

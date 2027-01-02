@@ -49,18 +49,17 @@ class DescontosController extends ActiveController
         return $resc;
     }
 
-
-
-    public function actionPostdesconto(){
+    public function actionPostDesconto(){
         $desconto = new $this->modelClass;
-        $desconto->desconto= '';
-        $desconto->data_validade = '';
-        $desconto->produto = '';
-        $desconto->save();
+        $desconto->load(\Yii::$app->request->getBodyParams(), '');
 
-        return $desconto;
+        if ($desconto->save()) {
+            return $desconto;
+        }
+
+        \Yii::$app->response->setStatusCode(422);
+        return $desconto->getErrors();
     }
-
 
     public function actionPutdesconto($id){
         $desconto = ($this->modelClass)::findOne($id);

@@ -29,7 +29,7 @@ $racasJs = array_map(
 ?>
 
     <div class="animal-form">
-
+<!--        1 5/6 formulario com activeform-->
         <?php $form = ActiveForm::begin(['options' => ['enctype' => 'multipart/form-data']]); ?>
 
         <?= $form->field($model, 'nome')->textInput(['maxlength' => true]) ?>

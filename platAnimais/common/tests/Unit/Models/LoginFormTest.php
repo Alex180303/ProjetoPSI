@@ -27,7 +27,7 @@ final class LoginFormTest extends Unit
     {
         $model = new LoginForm(
             [
-                'username' => 'not_existing_username',
+                'email' => 'nao_existe@teste.com',
                 'password' => 'not_existing_password',
             ],
         );
@@ -42,7 +42,7 @@ final class LoginFormTest extends Unit
     {
         $model = new LoginForm(
             [
-                'username' => 'bayer.hudson',
+                'email' => 'nicole.paucek@schultz.info',
                 'password' => 'wrong_password',
             ],
         );
@@ -59,7 +59,7 @@ final class LoginFormTest extends Unit
     {
         $model = new LoginForm(
             [
-                'username' => 'bayer.hudson',
+                'email' => 'nicole.paucek@schultz.info',
                 'password' => 'password_0',
             ],
         );

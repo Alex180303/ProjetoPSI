@@ -87,6 +87,7 @@ return [
                     'class' => 'yii\rest\UrlRule',
                     'controller' => 'api/especie',          //todo:: A funcionar
                     'extraPatterns' => [
+                        //'GET count' => 'count',
                        ],
                     'tokens' => [
                         '{id}' => '<id:\\d+>'

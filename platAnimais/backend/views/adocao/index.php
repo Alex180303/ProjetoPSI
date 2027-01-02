@@ -75,7 +75,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                     return '';
                                 }
 
-                                return Html::a('Aprovar', ['aprovar', 'id' => $model->id], [
+                                return Html::a('Aprovar', ['aprovar', 'id' => $model->id], [ //botao 'aprovar' aponta para actionAprovar no backend/controllers/AdocaoController
                                                 'class' => 'btn btn-sm btn-success',
                                                 'data-method' => 'post',
                                         ]) . ' ' .

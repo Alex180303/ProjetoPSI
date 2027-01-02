@@ -2,7 +2,7 @@
 namespace common\Mosquitto;
 
 use PhpMqtt\Client\MqttClient;
-
+//envia por mqtt
 class Cliente
 {
     private const HOST = '127.0.0.1';

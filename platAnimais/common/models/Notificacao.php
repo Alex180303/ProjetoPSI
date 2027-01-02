@@ -13,6 +13,8 @@ use Yii;
  *
  * @property User $utilizador
  */
+//view → controller → model → afterSave → Notificacao + MQTT
+//grava na base de dados
 class Notificacao extends \yii\db\ActiveRecord
 {
 

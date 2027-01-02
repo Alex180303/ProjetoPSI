@@ -26,7 +26,7 @@ class AdocaoController extends Controller
      * - AccessControl: restringe todas as ações deste controlador a utilizadores com CANDIDATURA_AVALIAR.
      * - VerbFilter: obriga a que a eliminação seja feita via POST.
      */
-    public function behaviors()
+    public function behaviors()     //verifica se tens a permissão avaliarCandidatura
     {
         return array_merge(
             parent::behaviors(),
@@ -50,7 +50,7 @@ class AdocaoController extends Controller
     /**
      * Lista todos os modelos Adocao com suporte a pesquisa/filtros.
      */
-    public function actionIndex()
+    public function actionIndex() //define quem pode entrar e que ações exigem POST
     {
         $searchModel = new AdocaoSearch();
         $dataProvider = $searchModel->search($this->request->queryParams);
@@ -67,7 +67,7 @@ class AdocaoController extends Controller
      * @param int $id ID
      * @throws NotFoundHttpException se o modelo não existir.
      */
-    public function actionView($id)
+    public function actionView($id) //lista e pesquisa
     {
         return $this->render('view', [
             'model' => $this->findModel($id),
@@ -78,7 +78,7 @@ class AdocaoController extends Controller
      * Cria um novo registo de adoção.
      * Em caso de sucesso, redireciona para a view do registo criado.
      */
-    public function actionCreate()
+    public function actionCreate() //recebe o formulário e grava
     {
         $model = new Adocao();
 
@@ -101,7 +101,7 @@ class AdocaoController extends Controller
      * @param int $id ID
      * @throws NotFoundHttpException se o modelo não existir.
      */
-    public function actionUpdate($id)
+    public function actionUpdate($id)  //recebe o formulário e grava
     {
         $model = $this->findModel($id);
 
@@ -120,7 +120,7 @@ class AdocaoController extends Controller
      * @param int $id ID
      * @throws NotFoundHttpException se o modelo não existir.
      */
-    public function actionDelete($id)
+    public function actionDelete($id)  //elimina
     {
         $this->findModel($id)->delete();
 
@@ -128,7 +128,7 @@ class AdocaoController extends Controller
     }
 
 
-    public function actionAprovar($id)
+    public function actionAprovar($id) //O mudarEstado procura a adoção, altera o estado e grava
     {
         return $this->mudarEstado($id, Adocao::ESTADO_APROVADO);
     }
@@ -155,7 +155,7 @@ class AdocaoController extends Controller
      * @return Adocao
      * @throws NotFoundHttpException
      */
-    protected function findModel($id)
+    protected function findModel($id) //procura o registo ou dá 404
     {
         if (($model = Adocao::findOne(['id' => $id])) !== null) {
             return $model;

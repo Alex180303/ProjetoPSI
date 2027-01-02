@@ -1,0 +1,266 @@
+2027-01-02 15:00:12 [-][-][-][error][yii\db\Exception] PDOException: SQLSTATE[HY000] [1049] Unknown database 'platanimais' in C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Connection.php:730
+Stack trace:
+#0 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Connection.php(730): PDO->__construct('mysql:host=loca...', 'root', Object(SensitiveParameterValue), NULL)
+#1 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Connection.php(643): yii\db\Connection->createPdoInstance()
+#2 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Connection.php(1075): yii\db\Connection->open()
+#3 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Connection.php(1062): yii\db\Connection->getMasterPdo()
+#4 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Command.php(263): yii\db\Connection->getSlavePdo(true)
+#5 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Command.php(1185): yii\db\Command->prepare(true)
+#6 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Command.php(419): yii\db\Command->queryInternal('fetchAll', NULL)
+#7 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\mysql\Schema.php(370): yii\db\Command->queryAll()
+#8 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\mysql\Schema.php(138): yii\db\mysql\Schema->findColumns(Object(yii\db\TableSchema))
+#9 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Schema.php(760): yii\db\mysql\Schema->loadTableSchema('migration')
+#10 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Schema.php(196): yii\db\Schema->getTableMetadata('{{%migration}}', 'schema', true)
+#11 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\console\controllers\MigrateController.php(220): yii\db\Schema->getTableSchema('{{%migration}}', true)
+#12 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(917): yii\console\controllers\MigrateController->getMigrationHistory(NULL)
+#13 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(192): yii\console\controllers\BaseMigrateController->getNewMigrations()
+#14 [internal function]: yii\console\controllers\BaseMigrateController->actionUp(0)
+#15 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\base\InlineAction.php(61): call_user_func_array(Array, Array)
+#16 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\base\Controller.php(183): yii\base\InlineAction->runWithParams(Array)
+#17 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\console\Controller.php(190): yii\base\Controller->runAction('', Array)
+#18 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\base\Module.php(559): yii\console\Controller->runAction('', Array)
+#19 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\console\Application.php(181): yii\base\Module->runAction('migrate', Array)
+#20 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\console\Application.php(148): yii\console\Application->runAction('migrate', Array)
+#21 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\base\Application.php(383): yii\console\Application->handleRequest(Object(yii\console\Request))
+#22 C:\wamp64\www\ProjetoPSI\platAnimais\yii(23): yii\base\Application->run()
+#23 {main}
+
+Next yii\db\Exception: SQLSTATE[HY000] [1049] Unknown database 'platanimais' in C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Connection.php:654
+Stack trace:
+#0 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Connection.php(1075): yii\db\Connection->open()
+#1 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Connection.php(1062): yii\db\Connection->getMasterPdo()
+#2 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Command.php(263): yii\db\Connection->getSlavePdo(true)
+#3 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Command.php(1185): yii\db\Command->prepare(true)
+#4 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Command.php(419): yii\db\Command->queryInternal('fetchAll', NULL)
+#5 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\mysql\Schema.php(370): yii\db\Command->queryAll()
+#6 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\mysql\Schema.php(138): yii\db\mysql\Schema->findColumns(Object(yii\db\TableSchema))
+#7 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Schema.php(760): yii\db\mysql\Schema->loadTableSchema('migration')
+#8 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Schema.php(196): yii\db\Schema->getTableMetadata('{{%migration}}', 'schema', true)
+#9 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\console\controllers\MigrateController.php(220): yii\db\Schema->getTableSchema('{{%migration}}', true)
+#10 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(917): yii\console\controllers\MigrateController->getMigrationHistory(NULL)
+#11 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(192): yii\console\controllers\BaseMigrateController->getNewMigrations()
+#12 [internal function]: yii\console\controllers\BaseMigrateController->actionUp(0)
+#13 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\base\InlineAction.php(61): call_user_func_array(Array, Array)
+#14 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\base\Controller.php(183): yii\base\InlineAction->runWithParams(Array)
+#15 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\console\Controller.php(190): yii\base\Controller->runAction('', Array)
+#16 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\base\Module.php(559): yii\console\Controller->runAction('', Array)
+#17 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\console\Application.php(181): yii\base\Module->runAction('migrate', Array)
+#18 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\console\Application.php(148): yii\console\Application->runAction('migrate', Array)
+#19 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\base\Application.php(383): yii\console\Application->handleRequest(Object(yii\console\Request))
+#20 C:\wamp64\www\ProjetoPSI\platAnimais\yii(23): yii\base\Application->run()
+#21 {main}
+Additional Information:
+Array
+(
+    [0] => HY000
+    [1] => 1049
+    [2] => Unknown database 'platanimais'
+)
+
+2027-01-02 15:00:12 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'PSExecutionPolicyPreference' => 'Bypass'
+    'USERDOMAIN_ROAMINGPROFILE' => 'KELLY'
+    'LOCALAPPDATA' => 'C:\\Users\\kelly\\AppData\\Local'
+    'PROCESSOR_LEVEL' => '25'
+    'USERDOMAIN' => 'KELLY'
+    'FPS_BROWSER_APP_PROFILE_STRING' => 'Internet Explorer'
+    'LOGONSERVER' => '\\\\KELLY'
+    'EFC_14992_1592913036' => '1'
+    'SESSIONNAME' => 'Console'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PSModulePath' => 'C:\\Users\\kelly\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\Modules'
+    'SystemDrive' => 'C:'
+    'OneDrive' => 'C:\\Users\\kelly\\OneDrive'
+    'APPDATA' => 'C:\\Users\\kelly\\AppData\\Roaming'
+    'USERNAME' => 'kelly'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'CommonProgramFiles' => 'C:\\Program Files\\Common Files'
+    'Path' => 'C:\\wamp64\\bin\\php\\php8.4.15;C:\\Program Files\\Common Files\\Oracle\\Java\\javapath;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Windows\\System32\\OpenSSH\\;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\dotnet\\;C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\;C:\\Program Files\\Git\\cmd;C:\\Program Files\\Docker\\Docker\\resources\\bin;C:\\Program Files\\WSL\\;C:\\Users\\kelly\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\kelly\\.dotnet\\tools;C:\\Program Files\\JetBrains\\PhpStorm 2026.2.3\\bin;C:\\wamp64\\bin\\php\\php8.4.15;C:\\Users\\kelly\\composer;C:\\Users\\kelly\\AppData\\Roaming\\Composer\\vendor\\bin;C:\\Users\\kelly\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\kelly\\AppData\\Local\\gitkraken\\bin;C:\\Users\\kelly\\AppData\\Local\\ComposerSetup\\bin;C:\\Users\\kelly\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim;C:\\Users\\kelly\\AppData\\Local\\Microsoft\\WinGet\\Packages\\rtk-ai.rtk_Microsoft.Winget.Source_8wekyb3d8bbwe;'
+    'FPS_BROWSER_USER_PROFILE_STRING' => 'Default'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'OS' => 'Windows_NT'
+    'COMPUTERNAME' => 'KELLY'
+    'PROCESSOR_REVISION' => '5000'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'ComSpec' => 'C:\\Windows\\system32\\cmd.exe'
+    'EFC_14992_3789132940' => '1'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramW6432' => 'C:\\Program Files'
+    'EFC_14992_1262719628' => '1'
+    'HOMEPATH' => '\\Users\\kelly'
+    'SystemRoot' => 'C:\\Windows'
+    'TEMP' => 'C:\\Users\\kelly\\AppData\\Local\\Temp'
+    'HOMEDRIVE' => 'C:'
+    'PROCESSOR_IDENTIFIER' => 'AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD'
+    'USERPROFILE' => 'C:\\Users\\kelly'
+    'TMP' => 'C:\\Users\\kelly\\AppData\\Local\\Temp'
+    'EFC_14992_4126798990' => '1'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'ProgramFiles' => 'C:\\Program Files'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'NUMBER_OF_PROCESSORS' => '16'
+    'windir' => 'C:\\Windows'
+    'EFC_14992_2283032206' => '1'
+    'PhpStorm' => 'C:\\Program Files\\JetBrains\\PhpStorm 2026.2.3\\bin'
+    'FIG_TERM' => '1'
+    'PROCESS_LAUNCHED_BY_Q' => '1'
+    'PROCESS_LAUNCHED_BY_CW' => '1'
+    'INTELLIJ_TERMINAL_COMMAND_BLOCKS_REWORKED' => '1'
+    'TERMINAL_EMULATOR' => 'JetBrains-JediTerm'
+    'TERM_SESSION_ID' => 'e5759903-51fa-492b-826e-1dd6ecaa5997'
+    'PHP_SELF' => 'yii'
+    'SCRIPT_NAME' => 'yii'
+    'SCRIPT_FILENAME' => 'yii'
+    'PATH_TRANSLATED' => 'yii'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1798902012.4785
+    'REQUEST_TIME' => 1798902012
+    'argv' => [
+        0 => 'yii'
+        1 => 'migrate'
+    ]
+    'argc' => 2
+]
+2027-01-02 15:00:22 [-][-][-][error][yii\db\Exception] PDOException: SQLSTATE[HY000] [1049] Unknown database 'yii2advanced_test' in C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Connection.php:730
+Stack trace:
+#0 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Connection.php(730): PDO->__construct('mysql:host=loca...', 'root', Object(SensitiveParameterValue), NULL)
+#1 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Connection.php(643): yii\db\Connection->createPdoInstance()
+#2 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Connection.php(1075): yii\db\Connection->open()
+#3 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Connection.php(1062): yii\db\Connection->getMasterPdo()
+#4 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Command.php(263): yii\db\Connection->getSlavePdo(true)
+#5 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Command.php(1185): yii\db\Command->prepare(true)
+#6 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Command.php(419): yii\db\Command->queryInternal('fetchAll', NULL)
+#7 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\mysql\Schema.php(370): yii\db\Command->queryAll()
+#8 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\mysql\Schema.php(138): yii\db\mysql\Schema->findColumns(Object(yii\db\TableSchema))
+#9 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Schema.php(760): yii\db\mysql\Schema->loadTableSchema('migration')
+#10 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Schema.php(196): yii\db\Schema->getTableMetadata('{{%migration}}', 'schema', true)
+#11 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\console\controllers\MigrateController.php(220): yii\db\Schema->getTableSchema('{{%migration}}', true)
+#12 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(917): yii\console\controllers\MigrateController->getMigrationHistory(NULL)
+#13 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(192): yii\console\controllers\BaseMigrateController->getNewMigrations()
+#14 [internal function]: yii\console\controllers\BaseMigrateController->actionUp(0)
+#15 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\base\InlineAction.php(61): call_user_func_array(Array, Array)
+#16 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\base\Controller.php(183): yii\base\InlineAction->runWithParams(Array)
+#17 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\console\Controller.php(190): yii\base\Controller->runAction('', Array)
+#18 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\base\Module.php(559): yii\console\Controller->runAction('', Array)
+#19 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\console\Application.php(181): yii\base\Module->runAction('migrate', Array)
+#20 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\console\Application.php(148): yii\console\Application->runAction('migrate', Array)
+#21 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\base\Application.php(383): yii\console\Application->handleRequest(Object(yii\console\Request))
+#22 C:\wamp64\www\ProjetoPSI\platAnimais\yii_test(27): yii\base\Application->run()
+#23 {main}
+
+Next yii\db\Exception: SQLSTATE[HY000] [1049] Unknown database 'yii2advanced_test' in C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Connection.php:654
+Stack trace:
+#0 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Connection.php(1075): yii\db\Connection->open()
+#1 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Connection.php(1062): yii\db\Connection->getMasterPdo()
+#2 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Command.php(263): yii\db\Connection->getSlavePdo(true)
+#3 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Command.php(1185): yii\db\Command->prepare(true)
+#4 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Command.php(419): yii\db\Command->queryInternal('fetchAll', NULL)
+#5 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\mysql\Schema.php(370): yii\db\Command->queryAll()
+#6 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\mysql\Schema.php(138): yii\db\mysql\Schema->findColumns(Object(yii\db\TableSchema))
+#7 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Schema.php(760): yii\db\mysql\Schema->loadTableSchema('migration')
+#8 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\db\Schema.php(196): yii\db\Schema->getTableMetadata('{{%migration}}', 'schema', true)
+#9 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\console\controllers\MigrateController.php(220): yii\db\Schema->getTableSchema('{{%migration}}', true)
+#10 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(917): yii\console\controllers\MigrateController->getMigrationHistory(NULL)
+#11 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(192): yii\console\controllers\BaseMigrateController->getNewMigrations()
+#12 [internal function]: yii\console\controllers\BaseMigrateController->actionUp(0)
+#13 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\base\InlineAction.php(61): call_user_func_array(Array, Array)
+#14 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\base\Controller.php(183): yii\base\InlineAction->runWithParams(Array)
+#15 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\console\Controller.php(190): yii\base\Controller->runAction('', Array)
+#16 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\base\Module.php(559): yii\console\Controller->runAction('', Array)
+#17 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\console\Application.php(181): yii\base\Module->runAction('migrate', Array)
+#18 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\console\Application.php(148): yii\console\Application->runAction('migrate', Array)
+#19 C:\wamp64\www\ProjetoPSI\platAnimais\vendor\yiisoft\yii2\base\Application.php(383): yii\console\Application->handleRequest(Object(yii\console\Request))
+#20 C:\wamp64\www\ProjetoPSI\platAnimais\yii_test(27): yii\base\Application->run()
+#21 {main}
+Additional Information:
+Array
+(
+    [0] => HY000
+    [1] => 1049
+    [2] => Unknown database 'yii2advanced_test'
+)
+
+2027-01-02 15:00:22 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'PSExecutionPolicyPreference' => 'Bypass'
+    'USERDOMAIN_ROAMINGPROFILE' => 'KELLY'
+    'LOCALAPPDATA' => 'C:\\Users\\kelly\\AppData\\Local'
+    'PROCESSOR_LEVEL' => '25'
+    'USERDOMAIN' => 'KELLY'
+    'FPS_BROWSER_APP_PROFILE_STRING' => 'Internet Explorer'
+    'LOGONSERVER' => '\\\\KELLY'
+    'EFC_14992_1592913036' => '1'
+    'SESSIONNAME' => 'Console'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PSModulePath' => 'C:\\Users\\kelly\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\Modules'
+    'SystemDrive' => 'C:'
+    'OneDrive' => 'C:\\Users\\kelly\\OneDrive'
+    'APPDATA' => 'C:\\Users\\kelly\\AppData\\Roaming'
+    'USERNAME' => 'kelly'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'CommonProgramFiles' => 'C:\\Program Files\\Common Files'
+    'Path' => 'C:\\wamp64\\bin\\php\\php8.4.15;C:\\Program Files\\Common Files\\Oracle\\Java\\javapath;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Windows\\System32\\OpenSSH\\;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\dotnet\\;C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\;C:\\Program Files\\Git\\cmd;C:\\Program Files\\Docker\\Docker\\resources\\bin;C:\\Program Files\\WSL\\;C:\\Users\\kelly\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\kelly\\.dotnet\\tools;C:\\Program Files\\JetBrains\\PhpStorm 2026.2.3\\bin;C:\\wamp64\\bin\\php\\php8.4.15;C:\\Users\\kelly\\composer;C:\\Users\\kelly\\AppData\\Roaming\\Composer\\vendor\\bin;C:\\Users\\kelly\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\kelly\\AppData\\Local\\gitkraken\\bin;C:\\Users\\kelly\\AppData\\Local\\ComposerSetup\\bin;C:\\Users\\kelly\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim;C:\\Users\\kelly\\AppData\\Local\\Microsoft\\WinGet\\Packages\\rtk-ai.rtk_Microsoft.Winget.Source_8wekyb3d8bbwe;'
+    'FPS_BROWSER_USER_PROFILE_STRING' => 'Default'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'OS' => 'Windows_NT'
+    'COMPUTERNAME' => 'KELLY'
+    'PROCESSOR_REVISION' => '5000'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'ComSpec' => 'C:\\Windows\\system32\\cmd.exe'
+    'EFC_14992_3789132940' => '1'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramW6432' => 'C:\\Program Files'
+    'EFC_14992_1262719628' => '1'
+    'HOMEPATH' => '\\Users\\kelly'
+    'SystemRoot' => 'C:\\Windows'
+    'TEMP' => 'C:\\Users\\kelly\\AppData\\Local\\Temp'
+    'HOMEDRIVE' => 'C:'
+    'PROCESSOR_IDENTIFIER' => 'AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD'
+    'USERPROFILE' => 'C:\\Users\\kelly'
+    'TMP' => 'C:\\Users\\kelly\\AppData\\Local\\Temp'
+    'EFC_14992_4126798990' => '1'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'ProgramFiles' => 'C:\\Program Files'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'NUMBER_OF_PROCESSORS' => '16'
+    'windir' => 'C:\\Windows'
+    'EFC_14992_2283032206' => '1'
+    'PhpStorm' => 'C:\\Program Files\\JetBrains\\PhpStorm 2026.2.3\\bin'
+    'FIG_TERM' => '1'
+    'PROCESS_LAUNCHED_BY_Q' => '1'
+    'PROCESS_LAUNCHED_BY_CW' => '1'
+    'INTELLIJ_TERMINAL_COMMAND_BLOCKS_REWORKED' => '1'
+    'TERMINAL_EMULATOR' => 'JetBrains-JediTerm'
+    'TERM_SESSION_ID' => 'e5759903-51fa-492b-826e-1dd6ecaa5997'
+    'PHP_SELF' => 'yii_test'
+    'SCRIPT_NAME' => 'yii_test'
+    'SCRIPT_FILENAME' => 'yii_test'
+    'PATH_TRANSLATED' => 'yii_test'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1798902022.7168
+    'REQUEST_TIME' => 1798902022
+    'argv' => [
+        0 => 'yii_test'
+        1 => 'migrate'
+    ]
+    'argc' => 2
+]

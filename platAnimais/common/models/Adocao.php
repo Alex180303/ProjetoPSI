@@ -18,7 +18,7 @@ use common\Mosquitto\Cliente;
  * @property User $utilizador
  */
 class Adocao extends \yii\db\ActiveRecord
-{
+{ //se aprovado, Define ESTADO_APROVADO = 2. Quando gravas, o Yii chama sozinho o afterSave(), que cria a notificação.
     const ESTADO_PENDENTE   = 1;
     const ESTADO_APROVADO   = 2;
     const ESTADO_RECUSADO   = 0;
@@ -57,7 +57,7 @@ class Adocao extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['estado'], 'default', 'value' => 0],
+            [['estado'], 'default', 'value' => self::ESTADO_PENDENTE],
             [['data_submissao'], 'safe'],
             [['estado', 'animal_id', 'utilizador_id'], 'integer'],
             [['animal_id', 'utilizador_id'], 'required'],
