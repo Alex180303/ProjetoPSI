@@ -19,17 +19,41 @@ class AnimalController extends Controller
 
     public function actionIndex()
     {
-        $animais = Animal::find()->all();
-        return $this->render('//site/listaAnimais', [
-            'animais' => $animais,
-        ]);
+        return $this->actionListaAnimais();
     }
 
     public function actionListaAnimais()
     {
-        $animais = Animal::find()->all();
+        $adotados = \common\models\Adocao::find()
+            ->select('animal_id')
+            ->where(['estado' => \common\models\Adocao::ESTADO_APROVADO]);
+
+        $request = Yii::$app->request;
+
+        $animais = Animal::find()
+            ->joinWith('raca')
+            ->where(['not in', 'animal.id', $adotados])
+            ->andFilterWhere(['like', 'animal.localidade', $request->get('zona')])
+            ->andFilterWhere(['like', 'raca.nome', $request->get('raca')])
+            ->andFilterWhere(['animal.idade' => $request->get('idade')])
+            ->all();
+
+        $racas = \yii\helpers\ArrayHelper::map(
+            \common\models\Raca::find()->orderBy('nome')->all(), 'nome', 'nome'
+        );
+
         return $this->render('//site/listaAnimais', [
             'animais' => $animais,
+            'racas' => $racas,
+            'idades' => $this->listaIdades(),
         ]);
+    }
+
+    private function listaIdades()
+    {
+        $idades = Animal::find()->select('idade')->distinct()
+            ->where(['not', ['idade' => null]])->orderBy('idade')->column();
+
+        return array_combine($idades, $idades);
     }
 }

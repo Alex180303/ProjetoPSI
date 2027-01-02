@@ -17,8 +17,9 @@ class AnimalSearch extends Animal
     public function rules()
     {
         return [
-            [['id', 'idade', 'sexo', 'porte_id', 'especie_id', 'raca_id', 'utilizador_id', 'associacao_id'], 'integer'],
+            [['id', 'idade', 'sexo', 'porte_id', 'especie_id', 'utilizador_id', 'associacao_id'], 'integer'],
             [['nome', 'cor', 'descricao'], 'safe'],
+            [['raca_id'], 'integer'],
         ];
     }
 

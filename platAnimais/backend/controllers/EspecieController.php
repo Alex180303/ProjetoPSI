@@ -100,7 +100,16 @@ class EspecieController extends Controller
     /** Remove uma espécie. @throws NotFoundHttpException */
     public function actionDelete($id)
     {
-        $this->findModel($id)->delete();
+        $model = $this->findModel($id);
+
+        $temAnimais = Animal::find()->where(['especie_id' => $id])->exists();
+        $temRacas = Raca::find()->where(['especie_id' => $id])->exists();
+
+        if ($temAnimais || $temRacas) {
+            Yii::$app->session->setFlash('error', 'Não é possível apagar: a espécie está em uso.');
+        } else {
+            $model->delete();
+        }
 
         return $this->redirect(['index']);
     }

@@ -26,7 +26,7 @@ $this->registerCssFile('@web/css/homepage.css');
 </section>
 
 <!-- Pesquisa (GET para a página de resultados) -->
-<?= Html::beginForm(['animal/index'], 'get', ['class' => 'home-search', 'aria-label' => 'Pesquisa']) ?>
+<?= Html::beginForm(['animal/lista-animais'], 'get', ['class' => 'home-search', 'aria-label' => 'Pesquisa']) ?>
 <div class="home-search-title">Encontra e adota</div>
 
 <label class="home-field home-field-lg">Zona

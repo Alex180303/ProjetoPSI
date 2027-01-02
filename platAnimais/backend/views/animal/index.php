@@ -10,6 +10,7 @@ use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
+
 /** @var yii\web\View $this */
 /** @var backend\models\AnimalSearch $searchModel */
 /** @var yii\data\ActiveDataProvider $dataProvider */
@@ -42,8 +43,10 @@ $this->params['breadcrumbs'][] = $this->title;
                     [
                             'attribute' => 'raca_id',
                             'label' => 'Raça',
-                            'value' => fn (Animal $m) => $m->raca->nome ?? '—',
-                            'filter' => ArrayHelper::map(Raca::find()->all(), 'id', 'nome'),
+                            'value' => function ($model) {
+                                return $model->raca->nome ?? '—';
+                            },
+                            'filter' => ArrayHelper::map(Raca::find()->asArray()->all(), 'id', 'nome'),
                     ],
                     [
                             'attribute' => 'porte_id',

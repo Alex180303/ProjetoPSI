@@ -41,6 +41,8 @@ class AdocaoController extends Controller
                     'class' => VerbFilter::className(),
                     'actions' => [
                         'delete' => ['POST'],
+                        'aprovar' => ['POST'],
+                        'recusar' => ['POST'],
                     ],
                 ],
             ]
@@ -145,6 +147,18 @@ class AdocaoController extends Controller
         $model = $this->findModel($id);
         $model->estado = $estado;
         $model->save(false);
+
+        if ($estado == Adocao::ESTADO_APROVADO) { //quando um animal é aprovado para um utilizador, ele vira recusado para outros que tenham pedido adoçao do mesmo animal
+            $outras = Adocao::findAll([
+                'animal_id' => $model->animal_id,
+                'estado' => Adocao::ESTADO_PENDENTE,
+            ]);
+
+            foreach ($outras as $outra) {
+                $outra->estado = Adocao::ESTADO_RECUSADO;
+                $outra->save(false);
+            }
+        }
 
         return $this->redirect(['index']);
     }
