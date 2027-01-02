@@ -420,3 +420,453 @@ a.desc:after {
 [data-bs-theme="dark"] .extension-card:hover {
     box-shadow: 0 0 0 1px var(--bs-border-color), 0 8px 24px rgba(0, 0, 0, .4) !important;
 }
+/* Página Anunciar animal */
+.anunciar-page {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 3rem 1rem 5rem;
+    color: #c4ccdc;
+}
+
+.anunciar-page > p:first-child {
+    margin-bottom: 2rem;
+}
+
+.anunciar-page > p:first-child a {
+    color: #9aa8c3;
+    text-decoration: none;
+}
+
+.anunciar-page > h1 {
+    margin: 0 0 .5rem;
+    color: #9bb5ff;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+}
+
+.anunciar-page > h1 + p {
+    margin-bottom: 2.5rem;
+    color: #9aa8c3;
+    font-size: 1.15rem;
+}
+
+/* Coluna das fotografias | coluna dos dados e descrição */
+#form-anunciar-animal {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+        "fotos dados"
+        "fotos sobre"
+        "acoes acoes";
+    gap: 1.5rem 2rem;
+}
+
+#form-anunciar-animal > section {
+    min-width: 0;
+    padding: 1.75rem;
+    border: 1px solid #252d3b;
+    border-radius: 1.5rem;
+    background: #101319;
+}
+
+#form-anunciar-animal > section:nth-of-type(1) {
+    grid-area: fotos;
+}
+
+#form-anunciar-animal > section:nth-of-type(2) {
+    grid-area: dados;
+}
+
+#form-anunciar-animal > section:nth-of-type(3) {
+    grid-area: sobre;
+}
+
+#form-anunciar-animal > div:last-of-type {
+    grid-area: acoes;
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding-top: .5rem;
+}
+
+#form-anunciar-animal h2 {
+    margin: 0 0 1.5rem;
+    color: #9bb5ff;
+    font-size: 1.35rem;
+}
+
+#form-anunciar-animal section > div {
+    margin-bottom: 1.25rem;
+}
+
+#form-anunciar-animal section:nth-of-type(2) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1.25rem;
+}
+
+#form-anunciar-animal section:nth-of-type(2) h2,
+#form-anunciar-animal section:nth-of-type(2) fieldset {
+    grid-column: 1 / -1;
+}
+
+#form-anunciar-animal label,
+#form-anunciar-animal legend {
+    display: block;
+    margin-bottom: .5rem;
+    color: #9aa8c3;
+    font-weight: 600;
+}
+
+#form-anunciar-animal input[type="text"],
+#form-anunciar-animal textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: .9rem 1rem;
+    border: 1px solid #252d3b;
+    border-radius: .65rem;
+    outline: none;
+    background: #171c26;
+    color: #e2e8f4;
+    font: inherit;
+}
+
+#form-anunciar-animal input::placeholder,
+#form-anunciar-animal textarea::placeholder {
+    color: #8490a6;
+}
+
+#form-anunciar-animal input[type="text"]:focus,
+#form-anunciar-animal textarea:focus {
+    border-color: #6d98ff;
+    box-shadow: 0 0 0 3px rgb(109 152 255 / 15%);
+}
+
+#form-anunciar-animal textarea {
+    min-height: 170px;
+    resize: vertical;
+}
+
+#form-anunciar-animal fieldset {
+    margin: .25rem 0 1rem;
+    padding: 0;
+    border: 0;
+}
+
+#form-anunciar-animal fieldset label,
+#form-anunciar-animal section:nth-of-type(3) > div:last-child label {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    margin: .25rem .4rem .25rem 0;
+    padding: .65rem 1rem;
+    border-radius: 2rem;
+    background: #1c2943;
+    color: #9bb5ff;
+    cursor: pointer;
+}
+
+#form-anunciar-animal input[type="radio"],
+#form-anunciar-animal input[type="checkbox"] {
+    accent-color: #925609;
+}
+
+#form-anunciar-animal fieldset label:has(input:checked) {
+    background: #86500b;
+    color: #ffe0ad;
+}
+
+/* Área de fotografia principal */
+#form-anunciar-animal section:first-of-type > div:first-of-type {
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    border: 2px dashed #35445e;
+    border-radius: 1rem;
+    background: #1b2a43;
+    text-align: center;
+}
+
+#form-anunciar-animal section:first-of-type > div:first-of-type label {
+    color: #e2e8f4;
+    font-size: 1.2rem;
+}
+
+#form-anunciar-animal input[type="file"] {
+    max-width: 100%;
+    color: #9aa8c3;
+}
+
+#form-anunciar-animal section:first-of-type > div:last-child {
+    margin-top: 1rem;
+}
+
+#form-anunciar-animal section:first-of-type > div:last-child p {
+    color: #9aa8c3;
+}
+
+/* Botões */
+#form-anunciar-animal button,
+#form-anunciar-animal section + div a {
+    display: inline-block;
+    padding: .9rem 1.5rem;
+    border: 1px solid #6d98ff;
+    border-radius: .7rem;
+    background: transparent;
+    color: #9bb5ff;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#form-anunciar-animal button[type="submit"] {
+    border-color: #86500b;
+    background: #86500b;
+    color: #ffe0ad;
+}
+
+@media (max-width: 800px) {
+    #form-anunciar-animal {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "fotos"
+            "dados"
+            "sobre"
+            "acoes";
+    }
+
+    #form-anunciar-animal section:nth-of-type(2) {
+        grid-template-columns: 1fr;
+    }
+
+    #form-anunciar-animal section:nth-of-type(2) h2,
+    #form-anunciar-animal section:nth-of-type(2) fieldset {
+        grid-column: auto;
+    }
+
+    #form-anunciar-animal section:first-of-type > div:first-of-type {
+        min-height: 230px;
+    }
+
+    #form-anunciar-animal > div:last-of-type {
+        flex-wrap: wrap;
+    }
+}
+
+.animal-detail {
+    width: min(100% - 2rem, 1380px);
+    margin: 4rem auto 6rem;
+    color: #d7dce7;
+}
+
+.animal-back a {
+    color: #9aa8c3;
+    font-size: 1.15rem;
+}
+
+.animal-detail h1 {
+    margin: 1.5rem 0 2.5rem;
+    color: #9bb5ff;
+    font-size: clamp(2.8rem, 5vw, 4rem);
+}
+
+.animal-detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3rem;
+}
+
+.animal-photo-main {
+    height: min(56vw, 700px);
+    min-height: 360px;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    background: linear-gradient(135deg, #1d2c43, #282708);
+}
+
+.animal-photo-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.animal-photo-placeholder {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+    color: #aab4c7;
+}
+
+.animal-thumbnails {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.animal-thumbnail {
+    height: 120px;
+    overflow: hidden;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 1rem;
+    background: #1c2943;
+    cursor: pointer;
+}
+
+.animal-thumbnail.active {
+    border-color: #9bb5ff;
+}
+
+.animal-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.animal-information {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.animal-facts p {
+    margin: 0 0 1rem;
+    font-size: 1.35rem;
+}
+
+.animal-facts strong,
+.animal-information h2 {
+    color: #9bb5ff;
+}
+
+.animal-information h2 {
+    margin: 0 0 1rem;
+    font-size: 1.5rem;
+}
+
+.animal-health ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 1.15rem;
+}
+
+.animal-health .is-yes {
+    color: #d7dce7;
+}
+
+.animal-health .is-unknown {
+    color: #8d98ad;
+}
+
+.animal-about p {
+    color: #aeb8ca;
+    font-size: 1.15rem;
+    line-height: 1.8;
+}
+
+.animal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.animal-button {
+    display: inline-block;
+    padding: .9rem 1.5rem;
+    border: 2px solid #6d98ff;
+    border-radius: .8rem;
+    color: #9bb5ff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.animal-button-primary {
+    border-color: #86500b;
+    background: #86500b;
+    color: #ffe0ad;
+}
+
+@media (max-width: 800px) {
+    .animal-detail-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .animal-photo-main {
+        min-height: 280px;
+        height: 65vw;
+    }
+
+    .animal-thumbnail {
+        height: 90px;
+    }
+}
+
+
+/* INÍCIO: botões do canto superior direito */
+.login-header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1rem;
+}
+
+.login-header-actions .login-action {
+    box-sizing: border-box;
+    min-height: 3rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: .75rem 1.25rem;
+    border-radius: .75rem;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* O formulário não deve empurrar o botão Sair para longe */
+.login-header-actions .login-logout-form {
+    display: flex;
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+/* Sair fica como ligação de texto, sem caixa */
+.login-header-actions .login-logout-button {
+    min-height: 3rem;
+    padding: .75rem 1.25rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.login-header-actions .login-logout-button:hover,
+.login-header-actions .login-logout-button:focus {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+@media (max-width: 600px) {
+    .login-header-actions {
+        gap: .5rem;
+    }
+
+    .login-header-actions .login-action,
+    .login-header-actions .login-logout-button {
+        padding: .65rem .8rem;
+        font-size: .9rem;
+    }
+}
+/* FIM: botões do canto superior direito */

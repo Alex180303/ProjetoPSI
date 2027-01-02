@@ -324,6 +324,12 @@ class SiteController extends Controller
         ]);
     }
 
+    // Em frontend/controllers/SiteController.php
+    public function actionPerfil(): string
+    {
+        return $this->render('perfil');
+    }
+
     /**
      * Página de perguntas frequentes (FAQ).
      */
@@ -338,7 +344,10 @@ class SiteController extends Controller
             'faqs' => $faqs,
         ]);
     }
-
+    public function actionAssociacoes()
+    {
+        return $this->render('associacoes');
+    }
     /**
      * Página/formulário para anunciar um animal (vista estática/formulário no frontend).
      */
@@ -346,4 +355,6 @@ class SiteController extends Controller
     {
         return $this->render('anunciarAnimal');
     }
+
+
 }

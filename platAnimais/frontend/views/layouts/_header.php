@@ -56,6 +56,9 @@ $user = Yii::$app->user;
                 <?= Html::beginForm(['/site/logout'], 'post', [
                         'class' => 'login-logout-form',
                 ]) ?>
+                <?= Html::a('Perfil', ['/site/perfil'], [
+                        'class' => 'login-action login-action-accent',
+                ]) ?>
                 <?= Html::submitButton('Sair', [
                         'class' => 'login-action login-logout-button',
                 ]) ?>
@@ -72,10 +75,8 @@ $user = Yii::$app->user;
     </div>
 
     <nav class="login-main-nav" aria-label="Navegação principal">
-        <?= Html::a('Procurar', ['/animal/index'], ['class' => 'login-action']) ?>
-        <?= Html::a('Adotar', ['/animal/index'], ['class' => 'login-nav-link']) ?>
         <?= Html::a('Anunciar', ['/site/anunciar-animal'], ['class' => 'login-nav-link']) ?>
-        <?= Html::a('Associações', ['/associacao/index'], ['class' => 'login-nav-link']) ?>
+        <?= Html::a('Associações', ['/site/associacoes'], ['class' => 'login-nav-link']) ?>
         <?= Html::a('Sobre', ['/site/about'], ['class' => 'login-nav-link']) ?>
         <?= Html::a('FAQ', ['/site/faq'], ['class' => 'login-nav-link']) ?>
     </nav>

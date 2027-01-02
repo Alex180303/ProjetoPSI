@@ -2,9 +2,13 @@
 
 namespace frontend\controllers;
 
+use common\models\FichaClinica;
 use yii\web\Controller;
 use Yii;
-use common\models\Animal; // ou frontend\models\Animal (confirma em que pasta está o teu Animal.php)
+use common\models\Animal;
+use yii\web\NotFoundHttpException;
+
+// ou frontend\models\Animal (confirma em que pasta está o teu Animal.php)
 
 class AnimalController extends Controller
 {
@@ -55,5 +59,24 @@ class AnimalController extends Controller
             ->where(['not', ['idade' => null]])->orderBy('idade')->column();
 
         return array_combine($idades, $idades);
+    }
+
+    public function actionView(int $id): string
+    {
+        $animal = Animal::find()
+            ->with(['fotografias', 'especie', 'raca', 'porte'])
+            ->where(['id' => $id])
+            ->one();
+
+        if ($animal === null) {
+            throw new NotFoundHttpException('Animal não encontrado.');
+        }
+
+        $ficha = FichaClinica::findOne(['animal_id' => $animal->id]);
+
+        return $this->render('//site/animal', [
+            'animal' => $animal,
+            'ficha' => $ficha,
+        ]);
     }
 }
